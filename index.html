@@ -16,13 +16,11 @@
   --navy:#07182d;
   --navy2:#0b2340;
   --panel:#102b49;
-  --panel2:#143555;
   --blue:#2585df;
   --cyan:#68c7ff;
   --white:#f4f8fc;
   --muted:#a9bbce;
   --line:rgba(158,199,232,.17);
-  --gold:#d6b879;
 }
 
 *{
@@ -41,7 +39,6 @@ body{
 }
 
 a{text-decoration:none;color:inherit}
-
 button,a{-webkit-tap-highlight-color:transparent}
 
 .container{
@@ -67,7 +64,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   box-shadow:0 0 12px rgba(104,199,255,.5);
 }
 
-/* TOP BAR */
+/* TOPBAR */
 
 .topbar{
   background:#041020;
@@ -93,7 +90,7 @@ header{
   background:rgba(7,24,45,.91);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
-  transition:background .3s,box-shadow .3s;
+  transition:.3s;
 }
 
 header.scrolled{
@@ -188,25 +185,39 @@ header.scrolled{
   border-radius:4px;
 }
 
-/* HERO */
+/* HERO WITH BUILDING BACKGROUND */
 
 .hero-wrap{
   position:relative;
   isolation:isolate;
   background:
-    linear-gradient(rgba(48,130,190,.055) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(48,130,190,.055) 1px,transparent 1px),
-    radial-gradient(ellipse at 78% 45%,rgba(25,105,170,.20),transparent 42%);
-  background-size:34px 34px,34px 34px,auto;
+    linear-gradient(90deg,
+      rgba(7,24,45,.99) 0%,
+      rgba(7,24,45,.94) 28%,
+      rgba(7,24,45,.73) 48%,
+      rgba(7,24,45,.23) 100%
+    ),
+    linear-gradient(0deg,
+      rgba(7,24,45,.65),
+      transparent 45%
+    ),
+    url("building-bg.png");
+
+  background-size:cover,cover,175% auto;
+  background-position:center,right center,right center;
+  background-repeat:no-repeat;
 }
 
 .hero{
   min-height:650px;
   display:grid;
-  grid-template-columns:1.02fr .98fr;
+  grid-template-columns:1fr;
   align-items:center;
-  gap:55px;
   padding:75px 0;
+}
+
+.hero-content{
+  max-width:650px;
 }
 
 .eyebrow{
@@ -269,13 +280,11 @@ header.scrolled{
   font-size:11px;
   font-weight:700;
   letter-spacing:.3px;
-  transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;
+  transition:.25s;
   cursor:pointer;
 }
 
-.btn:hover{
-  transform:translateY(-4px);
-}
+.btn:hover{transform:translateY(-4px)}
 
 .btn-primary{
   background:var(--blue);
@@ -290,7 +299,7 @@ header.scrolled{
 }
 
 .btn-outline{
-  border:1px solid rgba(190,215,237,.35);
+  border:1px solid rgba(190,215,237,.55);
   color:#eef6ff;
 }
 
@@ -307,96 +316,12 @@ header.scrolled{
 
 .hero-meta span{color:var(--cyan)}
 
-/* BLUEPRINT */
-
-.blueprint-frame{
-  height:440px;
-  position:relative;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(104,199,255,.35);
-  background:
-    linear-gradient(rgba(104,199,255,.10) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(104,199,255,.10) 1px,transparent 1px),
-    linear-gradient(145deg,rgba(16,53,85,.72),rgba(5,22,42,.88));
-  background-size:26px 26px,26px 26px,auto;
-  box-shadow:0 25px 70px rgba(0,0,0,.2);
-  overflow:hidden;
-  animation:float 7s ease-in-out infinite;
-}
-
-.blueprint-frame:before{
-  content:"";
-  position:absolute;
-  inset:12px;
-  border:1px solid rgba(104,199,255,.2);
-  pointer-events:none;
-}
-
-.blueprint-frame:after{
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  border-radius:50%;
-  background:rgba(37,133,223,.09);
-  filter:blur(55px);
-  animation:glow 5s ease-in-out infinite alternate;
-}
-
-.blueprint-frame svg{
-  width:94%;
-  max-height:365px;
-  filter:drop-shadow(0 0 8px rgba(61,169,235,.16));
-  position:relative;
-  z-index:1;
-}
-
-.drawing-caption{
-  position:absolute;
-  bottom:19px;
-  left:22px;
-  right:22px;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  color:var(--cyan);
-  font:10px 'Space Grotesk';
-  letter-spacing:1.4px;
-  z-index:2;
-}
-
-.drawing-corner{
-  position:absolute;
-  top:23px;
-  right:23px;
-  color:#9cc9e8;
-  font:9px 'Space Grotesk';
-  letter-spacing:1.5px;
-  z-index:2;
-}
-
-.float-label{
-  position:absolute;
-  padding:9px 12px;
-  background:#0a223c;
-  border:1px solid rgba(104,199,255,.35);
-  color:#d9efff;
-  font-size:9px;
-  letter-spacing:1px;
-  box-shadow:0 10px 25px #061526;
-  z-index:3;
-}
-
-.float-label.one{left:-15px;top:18%}
-.float-label.two{right:-15px;bottom:19%}
-
 /* STRIP */
 
 .strip{
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
-  background:rgba(10,35,61,.65);
+  background:rgba(10,35,61,.85);
   padding:18px 0;
 }
 
@@ -416,7 +341,7 @@ header.scrolled{
   font-weight:400;
 }
 
-/* SECTIONS */
+/* GENERAL SECTIONS */
 
 section.content-section{
   padding:88px 0;
@@ -703,14 +628,12 @@ footer .thanks{
   margin-bottom:7px;
 }
 
-/* PROFESSIONAL SCROLL ANIMATION */
+/* SCROLL ANIMATION */
 
 .reveal{
   opacity:0;
   transform:translateY(32px);
-  transition:
-    opacity .8s ease,
-    transform .8s cubic-bezier(.2,.7,.2,1);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
   will-change:opacity,transform;
 }
 
@@ -723,21 +646,10 @@ footer .thanks{
 .delay-2{transition-delay:.20s}
 .delay-3{transition-delay:.30s}
 
-/* ANIMATION KEYFRAMES */
-
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-9px)}
-}
-
-@keyframes glow{
-  from{opacity:.4;transform:scale(.8)}
-  to{opacity:1;transform:scale(1.3)}
-}
-
 /* RESPONSIVE */
 
 @media(max-width:950px){
+
   .navbar{
     flex-wrap:wrap;
     padding:13px 0;
@@ -749,15 +661,18 @@ footer .thanks{
     justify-content:flex-end;
   }
 
-  .hero{gap:30px}
-
   .about-grid{
     grid-template-columns:1fr;
     gap:30px;
   }
+
+  .hero-wrap{
+    background-size:cover,cover,190% auto;
+  }
 }
 
 @media(max-width:680px){
+
   .topbar-content{
     justify-content:center;
     flex-wrap:wrap;
@@ -775,19 +690,31 @@ footer .thanks{
   .nav-links a{font-size:10px}
   .nav-cta{display:none}
 
-  .hero{
-    grid-template-columns:1fr;
-    padding:55px 0;
-    gap:42px;
-    min-height:auto;
+  .hero-wrap{
+    background:
+      linear-gradient(90deg,
+        rgba(7,24,45,.97),
+        rgba(7,24,45,.79)
+      ),
+      linear-gradient(0deg,
+        rgba(7,24,45,.85),
+        transparent
+      ),
+      url("building-bg.png");
+
+    background-size:cover,cover,auto 100%;
+    background-position:center,center,right center;
+    background-repeat:no-repeat;
   }
 
-  .hero h1{font-size:46px}
+  .hero{
+    min-height:570px;
+    padding:65px 0;
+  }
 
-  .blueprint-frame{height:320px}
+  .hero h1{font-size:43px}
 
-  .float-label.one{left:5px}
-  .float-label.two{right:5px}
+  .hero-description{font-size:13px}
 
   .strip-content{
     justify-content:center;
@@ -817,6 +744,7 @@ footer .thanks{
 /* ACCESSIBILITY */
 
 @media(prefers-reduced-motion:reduce){
+
   *,*::before,*::after{
     scroll-behavior:auto!important;
     animation:none!important;
@@ -869,12 +797,14 @@ footer .thanks{
 
 <main>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <div class="hero-wrap" id="home">
+
   <div class="container hero">
 
-    <div class="reveal">
+    <div class="hero-content reveal">
+
       <span class="eyebrow">Civil Engineering Portfolio</span>
 
       <h1>DESIGNING<br><span>WHAT'S NEXT.</span></h1>
@@ -888,62 +818,23 @@ footer .thanks{
       </p>
 
       <div class="buttons">
+
         <a href="#projects" class="btn btn-primary">
           Explore My Work <span>↗</span>
         </a>
+
         <a href="#contact" class="btn btn-outline">
           Contact Me
         </a>
+
       </div>
 
       <p class="hero-meta">
         Pabna Govt. Polytechnic Institute <span>·</span> Bangladesh
       </p>
-    </div>
-
-    <div class="blueprint-frame reveal delay-2">
-
-      <div class="drawing-corner">TECHNICAL DRAWING / A-01</div>
-
-      <div class="float-label one">STRUCTURAL STUDY</div>
-      <div class="float-label two">DESIGN · DETAIL · BUILD</div>
-
-      <svg viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Architectural building blueprint illustration">
-
-        <g stroke="#68c7ff" stroke-width="1.5">
-          <path d="M90 295V135L220 65L350 135V295H90Z"/>
-          <path d="M70 295H370M105 295V150L220 88L335 150V295"/>
-          <path d="M145 295V168H190V295M250 295V168H295V295"/>
-          <path d="M105 150H335M105 198H335M105 245H335"/>
-          <path d="M145 150V198M190 150V198M250 150V198M295 150V198"/>
-          <path d="M145 198V245M190 198V245M250 198V245M295 198V245"/>
-          <path d="M145 245V295M190 245V295M250 245V295M295 245V295"/>
-          <path d="M220 65V30M90 135L55 115M350 135L385 115"/>
-          <path d="M55 115L220 25L385 115" stroke-dasharray="5 5" opacity=".65"/>
-          <path d="M75 310H365M75 305V315M365 305V315"/>
-          <path d="M390 135V295M385 135H395M385 295H395"/>
-          <path d="M115 135L220 78L325 135" stroke-width="1" opacity=".5"/>
-        </g>
-
-        <g fill="#9edcff" font-family="sans-serif" font-size="9" letter-spacing="1">
-          <text x="185" y="20">ELEVATION A</text>
-          <text x="177" y="337">BUILDING STRUCTURE</text>
-          <text x="20" y="205">01</text>
-          <text x="397" y="220">12M</text>
-        </g>
-
-        <g stroke="#68c7ff" stroke-width=".8" opacity=".55">
-          <path d="M20 40H75M20 45H55M365 40H420M385 45H420M20 325H75M365 325H420"/>
-        </g>
-
-      </svg>
-
-      <div class="drawing-caption">
-        <span>ENGINEERING CONCEPT</span>
-        <span>DWG — 001</span>
-      </div>
 
     </div>
+
   </div>
 </div>
 
@@ -969,6 +860,7 @@ footer .thanks{
   <div class="about-grid">
 
     <div class="reveal">
+
       <div class="section-label">01 — ABOUT ME</div>
 
       <h2 class="section-title">
@@ -978,19 +870,23 @@ footer .thanks{
       <p class="about-text">
         I am a Diploma in Civil Engineering student building practical skills in technical drawing, 3D visualization and construction-related documentation. This website showcases my learning progress and verified project work.
       </p>
+
       <br>
 
       <p class="about-text">
         My goal is to continuously improve my technical knowledge and develop a professional career in Civil Engineering.
       </p>
+
       <br>
 
       <p class="about-text">
         Career interests: AutoCAD Drafting · Architectural Design · 3D Modelling · Structural Engineering · Construction Technology.
       </p>
+
     </div>
 
     <div class="info-card reveal delay-2">
+
       <h3>PROFILE INFORMATION</h3>
 
       <div class="info-row">
@@ -1024,6 +920,7 @@ footer .thanks{
       </div>
 
     </div>
+
   </div>
 
   <div class="buttons inline-actions reveal">
@@ -1291,6 +1188,7 @@ footer .thanks{
       </a>
 
     </div>
+
   </div>
 
 </div>
@@ -1332,6 +1230,7 @@ footer .thanks{
 <!-- FOOTER -->
 
 <footer>
+
   <p class="thanks">Thank You for Visiting!</p>
 
   <p>
@@ -1345,9 +1244,10 @@ footer .thanks{
     © 2026 <strong>Mehrab Hossain Mahib.</strong>
     All Rights Reserved.
   </p>
+
 </footer>
 
-<!-- JAVASCRIPT ANIMATIONS -->
+<!-- JAVASCRIPT -->
 
 <script>
 
@@ -1355,37 +1255,36 @@ footer .thanks{
 
 const revealItems = document.querySelectorAll('.reveal');
 
-if ('IntersectionObserver' in window) {
+if('IntersectionObserver' in window){
 
-  const observer = new IntersectionObserver((entries, obs) => {
+  const observer = new IntersectionObserver((entries,obs)=>{
 
-    entries.forEach(entry => {
+    entries.forEach(entry=>{
 
-      if (entry.isIntersecting) {
+      if(entry.isIntersecting){
 
         entry.target.classList.add('visible');
-
         obs.unobserve(entry.target);
 
       }
 
     });
 
-  }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -35px 0px'
+  },{
+    threshold:0.12,
+    rootMargin:'0px 0px -35px 0px'
   });
 
-  revealItems.forEach(item => observer.observe(item));
+  revealItems.forEach(item=>observer.observe(item));
 
-} else {
+}else{
 
-  revealItems.forEach(item => item.classList.add('visible'));
+  revealItems.forEach(item=>item.classList.add('visible'));
 
 }
 
 
-// 2. Scroll progress indicator
+// 2. Scroll progress
 
 const progressBar = document.getElementById('scrollProgress');
 
@@ -1394,62 +1293,58 @@ function updateProgress(){
   const scrollTop = window.scrollY;
 
   const scrollHeight =
-    document.documentElement.scrollHeight - window.innerHeight;
+    document.documentElement.scrollHeight-window.innerHeight;
 
   const progress =
-    scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    scrollHeight>0 ? (scrollTop/scrollHeight)*100 : 0;
 
-  progressBar.style.width = progress + '%';
+  progressBar.style.width=progress+'%';
 
 }
 
-window.addEventListener('scroll', updateProgress, {passive:true});
+window.addEventListener('scroll',updateProgress,{passive:true});
 
 
 // 3. Navbar scroll effect
 
-const header = document.getElementById('mainHeader');
+const header=document.getElementById('mainHeader');
 
 function updateHeader(){
 
-  if(window.scrollY > 40){
-
+  if(window.scrollY>40){
     header.classList.add('scrolled');
-
   }else{
-
     header.classList.remove('scrolled');
-
   }
 
 }
 
-window.addEventListener('scroll', updateHeader, {passive:true});
+window.addEventListener('scroll',updateHeader,{passive:true});
 
 
-// 4. Active navigation link
+// 4. Active navigation
 
-const sections = document.querySelectorAll(
-  'main section[id], .hero-wrap[id]'
+const sections=document.querySelectorAll(
+  'main section[id],.hero-wrap[id]'
 );
 
-const navLinks = document.querySelectorAll(
+const navLinks=document.querySelectorAll(
   '.nav-links a:not(.nav-cta)'
 );
 
-if ('IntersectionObserver' in window){
+if('IntersectionObserver' in window){
 
-  const sectionObserver = new IntersectionObserver(entries => {
+  const sectionObserver=new IntersectionObserver(entries=>{
 
-    entries.forEach(entry => {
+    entries.forEach(entry=>{
 
       if(entry.isIntersecting){
 
-        navLinks.forEach(link => {
+        navLinks.forEach(link=>{
 
           link.classList.toggle(
             'active',
-            link.getAttribute('href') === '#' + entry.target.id
+            link.getAttribute('href')==='#'+entry.target.id
           );
 
         });
@@ -1458,11 +1353,11 @@ if ('IntersectionObserver' in window){
 
     });
 
-  }, {
+  },{
     rootMargin:'-25% 0px -60% 0px'
   });
 
-  sections.forEach(section => {
+  sections.forEach(section=>{
     sectionObserver.observe(section);
   });
 
