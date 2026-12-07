@@ -1,210 +1,610 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Mehrab Hossain Mahib - Civil Engineering Portfolio">
 <title>Mehrab Hossain Mahib | Civil Engineering Portfolio</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --navy:#142b4a;
-  --blue:#2d6a9f;
-  --ink:#263445;
-  --muted:#637386;
-  --pale:#eaf1f7;
-  --line:#d8e1ea;
+  --bg:#111a29;
+  --panel:#192638;
+  --panel2:#1d2c40;
+  --blue:#2389ed;
+  --cyan:#55b9ff;
+  --white:#f4f7fc;
+  --muted:#a1aec0;
+  --line:rgba(255,255,255,.12);
 }
 
 * {
+  margin:0;
+  padding:0;
   box-sizing:border-box;
+  scroll-behavior:smooth;
 }
 
 body {
-  margin:0;
-  font:16px/1.65 Arial,sans-serif;
-  color:var(--ink);
-  background:#f5f7fa;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
 }
 
-/* HEADER */
-
-header {
-  background:var(--navy);
-  color:white;
-  padding:72px max(7vw,24px);
+a {
+  text-decoration:none;
+  color:inherit;
 }
 
-header .tag {
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:#c5d8eb;
-  font-size:.8rem;
-  font-weight:bold;
+.container {
+  width:min(1120px,90%);
+  margin:auto;
 }
 
-header h1 {
-  font-size:clamp(2.2rem,6vw,4rem);
-  line-height:1.12;
-  margin:18px 0 8px;
-  color:white;
+/* TOP BAR */
+
+.topbar {
+  background:#0d1522;
+  border-bottom:1px solid var(--line);
+  padding:8px 0;
 }
 
-header .hero-subtitle {
-  color:#c5d8eb;
-  font-size:1.25rem;
-  margin:0 0 12px;
-}
-
-header p {
-  max-width:720px;
-  color:#dce7f1;
-}
-
-.hero-line {
-  width:65px;
-  height:3px;
-  background:#8bb9df;
-  margin:24px 0 12px;
-}
-
-header .hero-institute {
-  font-size:.9rem;
-  color:#c5d8eb;
+.topbar-content {
+  display:flex;
+  justify-content:flex-end;
+  gap:25px;
+  color:var(--muted);
+  font-size:11px;
 }
 
 /* NAVIGATION */
 
-nav {
+header {
   position:sticky;
   top:0;
-  background:white;
+  z-index:100;
+  background:rgba(17,26,41,.96);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
-  padding:12px max(7vw,24px);
+}
+
+.navbar {
+  min-height:85px;
   display:flex;
+  align-items:center;
+  justify-content:space-between;
   gap:20px;
-  flex-wrap:wrap;
-  z-index:2;
 }
 
-nav a {
-  color:var(--navy);
-  text-decoration:none;
-  font-weight:700;
-  font-size:.9rem;
-}
-
-nav a:hover {
-  color:var(--blue);
-}
-
-/* MAIN CONTENT */
-
-main {
-  max-width:1050px;
-  margin:auto;
-  padding:28px 24px 70px;
-}
-
-section {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:28px;
-  margin:18px 0;
-}
-
-h2 {
-  color:var(--navy);
-  margin-top:0;
-}
-
-h3 {
-  color:var(--blue);
-  margin-bottom:6px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
-}
-
-.card {
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:18px;
-  background:#fff;
-}
-
-.meta {
-  color:var(--muted);
-  font-size:.92rem;
-}
-
-.placeholder {
-  border:1px dashed #9fb2c5;
-  border-radius:10px;
-  background:var(--pale);
-  padding:28px;
-  text-align:center;
-  color:var(--muted);
-  margin-top:12px;
-}
-
-/* CV BUTTONS */
-
-.cv-buttons {
+.logo {
   display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:22px;
+  align-items:center;
+  gap:11px;
 }
 
-.cv-btn {
+.logo-box {
+  width:46px;
+  height:46px;
+  border:2px solid var(--cyan);
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  font-weight:800;
+  color:var(--cyan);
+}
+
+.logo-text strong {
+  display:block;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.logo-text small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:23px;
+}
+
+.nav-links a {
+  color:#b7c3d2;
+  font-size:11px;
+  transition:.3s;
+}
+
+.nav-links a:hover {
+  color:var(--cyan);
+}
+
+.nav-cta {
+  padding:9px 15px;
+  border:1px solid var(--blue);
+  border-radius:5px;
+  color:var(--cyan)!important;
+}
+
+/* HERO */
+
+.hero {
+  min-height:570px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:55px;
+  padding:65px 0;
+}
+
+.tag {
   display:inline-block;
-  padding:11px 22px;
-  border-radius:8px;
-  text-decoration:none;
-  font-weight:bold;
-  transition:.2s;
+  padding:5px 13px;
+  border-radius:30px;
+  background:rgba(35,137,237,.12);
+  border:1px solid rgba(35,137,237,.35);
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-bottom:22px;
 }
 
-.view-cv {
-  background:var(--navy);
-  color:white;
+.hero h1 {
+  font-size:clamp(39px,5.5vw,65px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  font-weight:900;
 }
 
-.download-cv {
+.hero h1 span {
+  color:var(--blue);
+}
+
+.hero-description {
+  color:var(--muted);
+  font-size:13px;
+  max-width:490px;
+  margin:22px 0 27px;
+}
+
+.hero-institute {
+  color:#b4c5d8;
+  font-size:11px;
+  margin-top:23px;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 19px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.btn-primary {
   background:var(--blue);
   color:white;
 }
 
-.cv-btn:hover {
-  opacity:.85;
+.btn-primary:hover {
+  background:#0872d8;
   transform:translateY(-2px);
+}
+
+.btn-outline {
+  border:1px solid var(--line);
+  color:white;
+}
+
+.btn-outline:hover {
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+/* BLUEPRINT */
+
+.blueprint {
+  height:390px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid rgba(35,137,237,.45);
+  background:
+    linear-gradient(rgba(35,137,237,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(35,137,237,.13) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+
+.blueprint:before {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(85,185,255,.16);
+  pointer-events:none;
+}
+
+.blueprint svg {
+  width:90%;
+  max-height:340px;
+}
+
+.blueprint-label {
+  position:absolute;
+  bottom:17px;
+  right:18px;
+  color:var(--cyan);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+/* FEATURE STRIP */
+
+.strip {
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:19px 0;
+  overflow:hidden;
+}
+
+.strip-content {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+  color:#a0afc1;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+/* SECTIONS */
+
+section.content-section {
+  padding:82px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.section-label {
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+.section-title {
+  font-size:clamp(28px,4vw,39px);
+  line-height:1.2;
+  font-weight:800;
+  margin-bottom:19px;
+}
+
+.section-title span {
+  color:var(--blue);
+}
+
+.section-desc {
+  max-width:690px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:45px;
+}
+
+.about-text {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.info-card {
+  padding:27px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+
+.info-card h3 {
+  color:var(--cyan);
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.info-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+}
+
+.info-row:last-child {
+  border:0;
+}
+
+.info-row span:first-child {
+  color:var(--muted);
+}
+
+.info-row strong {
+  text-align:right;
+}
+
+/* CARDS */
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:30px;
+}
+
+.card {
+  padding:24px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+  transition:.3s;
+}
+
+.card:hover {
+  border-color:var(--blue);
+  transform:translateY(-5px);
+}
+
+.card-number {
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.card h3 {
+  font-size:15px;
+  margin:12px 0 9px;
+  color:var(--white);
+}
+
+.card p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* SOFTWARE */
+
+.software-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+
+.software {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:12px 19px;
+  color:#d7e5f4;
+  font-size:12px;
+  transition:.3s;
+}
+
+.software:hover {
+  border-color:var(--blue);
+  color:var(--cyan);
+}
+
+/* PROJECTS */
+
+.project-placeholder {
+  min-height:125px;
+  display:grid;
+  place-items:center;
+  margin-top:15px;
+  padding:15px;
+  text-align:center;
+  background:#111f31;
+  border:1px dashed rgba(85,185,255,.4);
+  border-radius:5px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* EDUCATION */
+
+.education-box {
+  margin-top:27px;
+  padding:28px;
+  background:var(--panel);
+  border-left:3px solid var(--blue);
+}
+
+.education-box h3 {
+  font-size:18px;
+  margin:9px 0;
+}
+
+.education-box p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* CERTIFICATES */
+
+.certificate-box {
+  padding:26px;
+  margin-top:25px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* CV */
+
+.cv-box {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  padding:32px;
+  margin-top:27px;
+  background:linear-gradient(120deg,#192d46,#14243a);
+  border:1px solid rgba(35,137,237,.4);
+  border-radius:7px;
+}
+
+.cv-box h3 {
+  font-size:18px;
+}
+
+.cv-box p {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.cv-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px;
+}
+
+/* CONTACT */
+
+.contact-box {
+  margin-top:25px;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0;
+}
+
+.contact-box strong {
+  color:var(--white);
 }
 
 /* FOOTER */
 
 footer {
+  padding:30px 20px;
   text-align:center;
   color:var(--muted);
-  padding:25px;
+  font-size:11px;
 }
 
-@media(max-width:600px) {
-  header {
-    padding:48px 24px;
+footer strong {
+  color:var(--cyan);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .navbar {
+    flex-wrap:wrap;
+    padding:14px 0;
   }
 
-  section {
-    padding:20px;
-  }
-
-  nav {
+  .nav-links {
     gap:13px;
+  }
+
+  .hero {
+    gap:30px;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:650px) {
+  .topbar-content {
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px 18px;
+  }
+
+  .navbar {
+    justify-content:center;
+  }
+
+  .nav-links {
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .nav-links a {
+    font-size:10px;
+  }
+
+  .nav-cta {
+    display:none;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    padding:48px 0;
+  }
+
+  .hero h1 {
+    font-size:43px;
+  }
+
+  .blueprint {
+    height:300px;
+  }
+
+  .cards {
+    grid-template-columns:1fr;
+  }
+
+  .strip-content {
+    justify-content:center;
+    text-align:center;
+  }
+
+  .cv-box {
+    flex-direction:column;
+    align-items:flex-start;
+    padding:23px;
+  }
+
+  section.content-section {
+    padding:58px 0;
+  }
+
+  .info-row {
+    font-size:10px;
   }
 }
 </style>
@@ -212,182 +612,573 @@ footer {
 
 <body>
 
+<!-- TOP BAR -->
+
+<div class="topbar">
+  <div class="container topbar-content">
+    <span>✉ mehrabofficial116@gmail.com</span>
+    <span>⌖ Pabna, Bangladesh</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+
 <header>
-  <div class="tag">CIVIL ENGINEERING PORTFOLIO</div>
+  <div class="container navbar">
 
-  <h1>Mehrab Hossain Mahib</h1>
+    <a href="#home" class="logo">
+      <div class="logo-box">MH</div>
 
-  <h2 class="hero-subtitle">Civil Engineering Student</h2>
+      <div class="logo-text">
+        <strong>MEHRAB HOSSAIN</strong>
+        <small>CIVIL ENGINEERING</small>
+      </div>
+    </a>
 
-  <p>
-    Architectural Design · Technical Drawing · 3D Visualization
-  </p>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#software">Software</a>
+      <a href="#projects">Portfolio</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="#cv" class="nav-cta">VIEW CV</a>
+    </nav>
 
-  <div class="hero-line"></div>
-
-  <p class="hero-institute">
-    Pabna Govt. Polytechnic Institute · Bangladesh
-  </p>
+  </div>
 </header>
-
-<nav>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#software">Software</a>
-  <a href="#projects">Projects</a>
-  <a href="#education">Education</a>
-  <a href="#contact">Contact</a>
-</nav>
 
 <main>
 
-<section id="about">
-  <h2>About Me</h2>
+<!-- HERO -->
 
-  <p>
-    I am a Diploma in Civil Engineering student building practical skills
-    in technical drawing, 3D visualization and construction-related
-    documentation. This website will showcase my learning progress
-    and verified project work.
-  </p>
+<div class="container hero" id="home">
 
-  <p class="meta">
-    Career Interests: AutoCAD Drafting · Architectural Design ·
-    3D Modelling · Structural Engineering · Construction Technology
-  </p>
+  <div>
 
-  <div class="cv-buttons">
+    <span class="tag">◆ CIVIL ENGINEERING PORTFOLIO</span>
 
-    <a class="cv-btn view-cv"
-       href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
-       target="_blank" rel="noopener">
-       View CV
-    </a>
+    <h1>
+      ENGINEERING<br>
+      <span>MY FUTURE.</span>
+    </h1>
 
-    <a class="cv-btn download-cv"
-       href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
-       target="_blank" rel="noopener">
-       Download CV
-    </a>
-
-  </div>
-</section>
-
-<section id="education">
-  <h2>Education</h2>
-  <div class="card">
-    <h3>Diploma in Civil Engineering</h3>
-    <p>Pabna Govt. Polytechnic Institute</p>
-    <p class="meta">
-      Session: 2023–24 · Status: Diploma in Civil Engineering Student |
-      6th Semester | Learning AutoCAD & 3D Modelling
+    <p class="hero-description">
+      I am Mehrab Hossain Mahib, a Diploma in Civil Engineering
+      student building practical skills in architectural design,
+      technical drawing, 3D visualization and construction-related
+      documentation.
     </p>
-  </div>
-</section>
 
-<section id="skills">
-  <h2>Technical Skills</h2>
-  <div class="grid">
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">
+        Explore My Work →
+      </a>
 
-    <div class="card">
-      <h3>CAD Drafting</h3>
-      <p>Plans, elevations, sections, dimensions, layers and plotting.</p>
+      <a href="#contact" class="btn btn-outline">
+        Contact Me
+      </a>
     </div>
 
-    <div class="card">
-      <h3>3D Modelling</h3>
-      <p>Building massing, openings, materials and presentation views.</p>
-    </div>
-
-    <div class="card">
-      <h3>Estimation &amp; BOQ</h3>
-      <p>Quantity take-off, rate analysis and BOQ documentation.</p>
-    </div>
-
-    <div class="card">
-      <h3>Construction</h3>
-      <p>Materials, methods, drawings and site documentation.</p>
-    </div>
+    <p class="hero-institute">
+      Pabna Govt. Polytechnic Institute · Bangladesh
+    </p>
 
   </div>
-</section>
 
-<section id="software">
-  <h2>Software</h2>
-  <div class="grid">
+  <!-- ENGINEERING BLUEPRINT -->
 
-    <div class="card">
-      <h3>AutoCAD</h3>
-      <p class="meta">Learning / update level · Add DWG and PDF samples.</p>
-    </div>
+  <div class="blueprint">
 
-    <div class="card">
-      <h3>SketchUp</h3>
-      <p class="meta">Learning / update level · Add SKP and rendered views.</p>
-    </div>
+    <svg viewBox="0 0 400 340"
+         fill="none"
+         xmlns="http://www.w3.org/2000/svg">
 
-    <div class="card">
-      <h3>MS Excel</h3>
-      <p class="meta">Learning / update level · Add quantity and BOQ workbook.</p>
-    </div>
+      <g stroke="#2389ed" stroke-width="1.3">
 
-  </div>
-</section>
+        <rect x="65" y="20" width="270" height="275"/>
+        <rect x="95" y="50" width="210" height="215"/>
 
-<section id="projects">
-  <h2>Selected Projects</h2>
+        <path d="M95 50V265 M165 50V265 M235 50V265 M305 50V265"/>
+        <path d="M95 50H305 M95 120H305 M95 190H305 M95 265H305"/>
 
-  <p class="meta">
-    Only publish work you have actually completed. Replace each
-    placeholder with your own screenshots or project images.
-  </p>
+        <path d="M95 50L305 265 M305 50L95 265" opacity=".5"/>
 
-  <div class="grid">
+        <rect x="108" y="63" width="43" height="43"/>
+        <rect x="178" y="63" width="43" height="43"/>
+        <rect x="248" y="63" width="43" height="43"/>
 
-    <div class="card">
-      <h3>01 · AutoCAD 2D Building Plan</h3>
-      <p>Add drawing scale, units, software and a short description.</p>
-      <div class="placeholder">Add your plan / elevation image</div>
-    </div>
+        <rect x="108" y="133" width="43" height="43"/>
+        <rect x="178" y="133" width="43" height="43"/>
+        <rect x="248" y="133" width="43" height="43"/>
 
-    <div class="card">
-      <h3>02 · SketchUp 3D Building Model</h3>
-      <p>Describe modelling details, materials and views.</p>
-      <div class="placeholder">Add your 3D model images</div>
-    </div>
+        <rect x="108" y="203" width="43" height="43"/>
+        <rect x="178" y="203" width="43" height="43"/>
+        <rect x="248" y="203" width="43" height="43"/>
 
-    <div class="card">
-      <h3>03 · Estimation &amp; BOQ</h3>
-      <p>Explain the quantity take-off and assumptions used.</p>
-      <div class="placeholder">Add a BOQ screenshot</div>
+        <path d="M65 10H335 M65 305H335"/>
+        <path d="M50 20V295 M350 20V295"/>
+
+        <path d="M85 280H315"/>
+        <path d="M85 280L80 275 M85 280L80 285"/>
+        <path d="M315 280L320 275 M315 280L320 285"/>
+
+      </g>
+
+      <g fill="#55b9ff" font-size="9">
+        <text x="177" y="322">BUILDING PLAN</text>
+        <text x="12" y="165">A-01</text>
+        <text x="175" y="16">STRUCTURAL DESIGN</text>
+      </g>
+
+    </svg>
+
+    <div class="blueprint-label">
+      ENGINEERING DRAWING / A-01
     </div>
 
   </div>
+
+</div>
+
+<!-- FEATURE STRIP -->
+
+<div class="strip">
+  <div class="container strip-content">
+    <span>AUTOCAD DRAFTING</span>
+    <span>◆</span>
+    <span>ARCHITECTURAL DESIGN</span>
+    <span>◆</span>
+    <span>3D VISUALIZATION</span>
+    <span>◆</span>
+    <span>CONSTRUCTION TECHNOLOGY</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="content-section" id="about">
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div>
+        <div class="section-label">01 — ABOUT ME</div>
+
+        <h2 class="section-title">
+          ENGINEERING<br>
+          <span>IS MY PASSION.</span>
+        </h2>
+
+        <p class="about-text">
+          I am a Diploma in Civil Engineering student building
+          practical skills in technical drawing, 3D visualization
+          and construction-related documentation.
+          This website showcases my learning progress and
+          verified project work.
+        </p>
+
+        <br>
+
+        <p class="about-text">
+          My goal is to continuously improve my technical knowledge
+          and develop a professional career in Civil Engineering.
+        </p>
+
+        <br>
+
+        <p class="about-text">
+          Career Interests: AutoCAD Drafting · Architectural Design ·
+          3D Modelling · Structural Engineering · Construction Technology
+        </p>
+
+      </div>
+
+      <div class="info-card">
+
+        <h3>PROFILE INFORMATION</h3>
+
+        <div class="info-row">
+          <span>Full Name</span>
+          <strong>Mehrab Hossain Mahib</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Department</span>
+          <strong>Civil Engineering</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Qualification</span>
+          <strong>Diploma Student</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Semester</span>
+          <strong>6th Semester</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Session</span>
+          <strong>2023–24</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Location</span>
+          <strong>Pabna, Bangladesh</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="buttons" style="margin-top:28px;">
+
+      <a class="btn btn-primary"
+         href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
+         target="_blank"
+         rel="noopener">
+        VIEW MY CV ↗
+      </a>
+
+      <a class="btn btn-outline"
+         href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
+         target="_blank"
+         rel="noopener">
+        DOWNLOAD CV ↓
+      </a>
+
+    </div>
+
+  </div>
 </section>
 
-<section>
-  <h2>Certificates &amp; Learning</h2>
-  <p>Add verified certificates, course completions and relevant academic achievements.</p>
-  <p class="meta">[Certificate title] · [Issuing organization] · [Year]</p>
+<!-- SKILLS -->
+
+<section class="content-section" id="skills">
+  <div class="container">
+
+    <div class="section-label">02 — CAPABILITIES</div>
+
+    <h2 class="section-title">
+      TECHNICAL <span>SKILLS.</span>
+    </h2>
+
+    <p class="section-desc">
+      Practical areas of Civil Engineering that I am learning
+      and developing.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-number">01 / CAD</span>
+        <h3>CAD Drafting</h3>
+        <p>
+          Plans, elevations, sections, dimensions,
+          layers and plotting.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-number">02 / 3D</span>
+        <h3>3D Modelling</h3>
+        <p>
+          Building massing, openings, materials
+          and presentation views.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-number">03 / BOQ</span>
+        <h3>Estimation &amp; BOQ</h3>
+        <p>
+          Quantity take-off, rate analysis
+          and BOQ documentation.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-number">04 / SITE</span>
+        <h3>Construction</h3>
+        <p>
+          Materials, methods, drawings
+          and site documentation.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
 </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p><strong>Email:</strong> mehrabofficial116@gmail.com</p>
-  <p><strong>Phone:</strong> [Add phone number]</p>
-  <p><strong>Location:</strong> Pabna, Bangladesh</p>
-  <p><strong>Links:</strong> [LinkedIn] · [Behance] · [Google Drive]</p>
+<!-- SOFTWARE -->
+
+<section class="content-section" id="software">
+  <div class="container">
+
+    <div class="section-label">03 — DIGITAL TOOLS</div>
+
+    <h2 class="section-title">
+      SOFTWARE <span>KNOWLEDGE.</span>
+    </h2>
+
+    <p class="section-desc">
+      Software tools I am learning and exploring for
+      engineering and design work.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-number">01</span>
+        <h3>AutoCAD</h3>
+        <p class="meta">
+          Learning / update level · Add DWG and PDF samples.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-number">02</span>
+        <h3>SketchUp</h3>
+        <p class="meta">
+          Learning / update level · Add SKP and rendered views.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-number">03</span>
+        <h3>MS Excel</h3>
+        <p class="meta">
+          Learning / update level · Add quantity and BOQ workbook.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="content-section" id="projects">
+  <div class="container">
+
+    <div class="section-label">04 — MY WORK</div>
+
+    <h2 class="section-title">
+      SELECTED <span>PROJECTS.</span>
+    </h2>
+
+    <p class="section-desc">
+      Only completed work will be published here.
+      Replace the placeholders with your own project images
+      and descriptions.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-number">PROJECT 01</span>
+        <h3>AutoCAD 2D Building Plan</h3>
+        <p>
+          Add drawing scale, units, software
+          and a short description.
+        </p>
+
+        <div class="project-placeholder">
+          Add your plan / elevation image
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-number">PROJECT 02</span>
+        <h3>SketchUp 3D Building Model</h3>
+        <p>
+          Describe modelling details,
+          materials and views.
+        </p>
+
+        <div class="project-placeholder">
+          Add your 3D model images
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-number">PROJECT 03</span>
+        <h3>Estimation &amp; BOQ</h3>
+        <p>
+          Explain quantity take-off
+          and assumptions used.
+        </p>
+
+        <div class="project-placeholder">
+          Add a BOQ screenshot
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section class="content-section" id="education">
+  <div class="container">
+
+    <div class="section-label">05 — EDUCATION</div>
+
+    <h2 class="section-title">
+      MY <span>EDUCATION.</span>
+    </h2>
+
+    <div class="education-box">
+
+      <span class="card-number">DIPLOMA IN ENGINEERING</span>
+
+      <h3>Diploma in Civil Engineering</h3>
+
+      <p>Pabna Govt. Polytechnic Institute</p>
+      <p>Session: 2023–24</p>
+      <p>Status: Diploma in Civil Engineering Student | 6th Semester</p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+
+<section class="content-section" id="certificates">
+  <div class="container">
+
+    <div class="section-label">06 — ACHIEVEMENTS</div>
+
+    <h2 class="section-title">
+      CERTIFICATES &amp; <span>LEARNING.</span>
+    </h2>
+
+    <div class="certificate-box">
+      Add verified certificates, course completions
+      and relevant academic achievements.
+
+      <br><br>
+
+      [Certificate title] · [Issuing organization] · [Year]
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CV -->
+
+<section class="content-section" id="cv">
+  <div class="container">
+
+    <div class="section-label">07 — RESUME</div>
+
+    <h2 class="section-title">
+      MY <span>CURRICULUM VITAE.</span>
+    </h2>
+
+    <p class="section-desc">
+      Explore my CV or download a copy for your reference.
+    </p>
+
+    <div class="cv-box">
+
+      <div>
+        <h3>Mehrab Hossain Mahib</h3>
+
+        <p>
+          Civil Engineering Student · Professional CV
+        </p>
+      </div>
+
+      <div class="cv-buttons">
+
+        <a class="btn btn-outline"
+           href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
+           target="_blank"
+           rel="noopener">
+          VIEW CV ↗
+        </a>
+
+        <a class="btn btn-primary"
+           href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
+           target="_blank"
+           rel="noopener">
+          DOWNLOAD CV ↓
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="content-section" id="contact">
+  <div class="container">
+
+    <div class="section-label">08 — GET IN TOUCH</div>
+
+    <h2 class="section-title">
+      LET'S <span>CONNECT.</span>
+    </h2>
+
+    <div class="contact-box">
+
+      <p>
+        <strong>Email:</strong>
+        <a href="mailto:mehrabofficial116@gmail.com">
+          mehrabofficial116@gmail.com
+        </a>
+      </p>
+
+      <p>
+        <strong>Phone:</strong> [Add phone number]
+      </p>
+
+      <p>
+        <strong>Location:</strong> Pabna, Bangladesh
+      </p>
+
+      <p>
+        <strong>Links:</strong>
+        [LinkedIn] · [Behance] · [Google Drive]
+      </p>
+
+    </div>
+
+  </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
   <p>Thank You for Visiting!</p>
+
   <p>
     Thank you for taking the time to explore my portfolio.
     I hope you enjoyed learning about my journey in Civil Engineering.
   </p>
-  <p>© 2026 Mehrab Hossain Mahib. All Rights Reserved.</p>
+
+  <br>
+
+  <p>
+    © 2026 <strong>Mehrab Hossain Mahib.</strong>
+    All Rights Reserved.
+  </p>
+
 </footer>
 
 </body>
