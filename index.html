@@ -201,22 +201,19 @@ header.scrolled{
 
   background:
     linear-gradient(90deg,
-      rgba(7,24,45,.98) 0%,
-      rgba(7,24,45,.91) 27%,
-      rgba(7,24,45,.65) 48%,
-      rgba(7,24,45,.18) 100%
+      rgba(7,24,45,1) 0%,
+      rgba(7,24,45,.97) 30%,
+      rgba(7,24,45,.78) 52%,
+      rgba(7,24,45,.28) 100%
     ),
     linear-gradient(0deg,
-      rgba(7,24,45,.62),
+      rgba(7,24,45,.65),
       transparent 48%
     ),
     url("building-bg.jpg");
 
-  background-size:cover,cover,cover;
-
-  /* UPDATED: Show the upper part of the building image */
-  background-position:center,center,48% 0%;
-
+  background-size:cover,cover,auto 100%;
+  background-position:center,center,right center;
   background-repeat:no-repeat;
 }
 
@@ -725,8 +722,8 @@ footer .thanks{
   }
 
   .hero-wrap{
-    background-size:cover,cover,cover;
-    background-position:center,center,48% 0%;
+    background-size:cover,cover,auto 100%;
+    background-position:center,center,right center;
   }
 }
 
@@ -801,25 +798,23 @@ footer .thanks{
     bottom:0;
   }
 
-  /* MOBILE HERO */
+  /* MOBILE HERO BACKGROUND */
 
   .hero-wrap{
     background:
       linear-gradient(90deg,
-        rgba(7,24,45,.97),
-        rgba(7,24,45,.76)
+        rgba(7,24,45,.98) 0%,
+        rgba(7,24,45,.91) 42%,
+        rgba(7,24,45,.72) 100%
       ),
       linear-gradient(0deg,
-        rgba(7,24,45,.82),
+        rgba(7,24,45,.85),
         transparent
       ),
       url("building-bg.jpg");
 
-    background-size:cover,cover,cover;
-
-    /* UPDATED: Keep the upper image area visible on mobile */
-    background-position:center,center,45% 0%;
-
+    background-size:cover,cover,auto 100%;
+    background-position:center,center,right center;
     background-repeat:no-repeat;
   }
 
