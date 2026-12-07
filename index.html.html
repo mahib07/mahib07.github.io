@@ -1,0 +1,1670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mehrab Hossain Mahib - Civil Engineering Portfolio">
+<title>Mehrab Hossain Mahib | Civil Engineering Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#07182d;
+  --navy2:#0b2340;
+  --panel:#102b49;
+  --blue:#2585df;
+  --cyan:#68c7ff;
+  --white:#f4f8fc;
+  --muted:#a9bbce;
+  --line:rgba(158,199,232,.17);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+html,body{
+  width:100%;
+  max-width:100%;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+
+.container{
+  width:min(1160px,90%);
+  margin:auto;
+  min-width:0;
+}
+
+::selection{
+  background:var(--cyan);
+  color:var(--navy);
+}
+
+/* SCROLL PROGRESS */
+
+.scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  width:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  z-index:1000;
+  box-shadow:0 0 12px rgba(104,199,255,.5);
+}
+
+/* TOPBAR */
+
+.topbar{
+  background:#041020;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  color:var(--muted);
+}
+
+.topbar-content{
+  min-height:35px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:25px;
+}
+
+/* NAVIGATION */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(7,24,45,.91);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  transition:.3s;
+}
+
+header.scrolled{
+  background:rgba(4,16,32,.97);
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+.navbar{
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+
+.logo-box{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  font:700 18px 'Space Grotesk';
+  position:relative;
+}
+
+.logo-box:after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid rgba(104,199,255,.25);
+}
+
+.logo-text strong{
+  display:block;
+  font:700 15px 'Space Grotesk';
+  letter-spacing:1.1px;
+}
+
+.logo-text small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:21px;
+}
+
+.nav-links a{
+  font-size:11px;
+  color:#c1d0df;
+  transition:color .25s;
+  position:relative;
+  white-space:nowrap;
+}
+
+.nav-links a:not(.nav-cta):after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:var(--cyan);
+  transition:width .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  color:var(--cyan);
+}
+
+.nav-links a:hover:after,
+.nav-links a.active:after{
+  width:100%;
+}
+
+.nav-cta{
+  padding:9px 14px;
+  border:1px solid var(--blue);
+  color:var(--cyan)!important;
+  border-radius:4px;
+}
+
+/* HERO BACKGROUND */
+
+.hero-wrap{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--navy);
+}
+
+/* building photo: right side only, fades into the navy on the left */
+.hero-wrap::before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(64%,980px);
+  background:url("building-clean.jpg") right 35%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);
+          mask-image:linear-gradient(90deg,transparent 0%,#000 38%);
+  z-index:-2;
+}
+
+/* readability overlay for the hero text */
+.hero-wrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(7,24,45,.92) 0%,rgba(7,24,45,.65) 38%,transparent 72%),
+    linear-gradient(0deg,rgba(7,24,45,.65),transparent 45%);
+  z-index:-1;
+  pointer-events:none;
+}
+
+.hero{
+  min-height:650px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  padding:75px 0;
+  min-width:0;
+}
+
+.hero-content{
+  width:100%;
+  max-width:650px;
+  min-width:0;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 13px;
+  border:1px solid rgba(104,199,255,.28);
+  background:rgba(37,133,223,.10);
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+.eyebrow:before{
+  content:"";
+  width:7px;
+  height:7px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+}
+
+.hero h1{
+  max-width:100%;
+  font:700 clamp(42px,5.4vw,70px)/1.04 'Space Grotesk';
+  letter-spacing:-2.8px;
+  overflow-wrap:break-word;
+}
+
+.hero h1 span{color:var(--cyan)}
+
+.hero-role{
+  max-width:100%;
+  font:600 14px 'Space Grotesk';
+  letter-spacing:2px;
+  line-height:1.7;
+  color:#d4e4f3;
+  margin-top:17px;
+  overflow-wrap:anywhere;
+}
+
+.hero-description{
+  width:100%;
+  max-width:520px;
+  color:var(--muted);
+  font-size:14px;
+  margin:20px 0 27px;
+  overflow-wrap:break-word;
+}
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:12px 19px;
+  border-radius:4px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.3px;
+  transition:.25s;
+  cursor:pointer;
+}
+
+.btn:hover{transform:translateY(-4px)}
+
+.btn-primary{
+  background:var(--blue);
+  color:#fff;
+  border:1px solid var(--blue);
+  box-shadow:0 8px 24px rgba(37,133,223,.18);
+}
+
+.btn-primary:hover{
+  background:#1672c9;
+  box-shadow:0 12px 30px rgba(37,133,223,.3);
+}
+
+.btn-outline{
+  border:1px solid rgba(190,215,237,.55);
+  color:#eef6ff;
+}
+
+.btn-outline:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+.hero-meta{
+  margin-top:27px;
+  color:#b7c9dc;
+  font-size:11px;
+}
+
+.hero-meta span{color:var(--cyan)}
+
+/* STRIP */
+
+.strip{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(10,35,61,.85);
+  padding:18px 0;
+}
+
+.strip-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  color:#b5c9dc;
+  font:600 10px 'Space Grotesk';
+  letter-spacing:1.5px;
+}
+
+.strip-content b{
+  color:var(--cyan);
+  font-weight:400;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section{
+  padding:88px 0;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+
+.section-label{
+  font:600 10px 'Space Grotesk';
+  letter-spacing:2.8px;
+  color:var(--cyan);
+  margin-bottom:13px;
+}
+
+.section-title{
+  font:700 clamp(29px,4vw,42px)/1.15 'Space Grotesk';
+  letter-spacing:-1.2px;
+  margin-bottom:17px;
+}
+
+.section-title span{color:var(--cyan)}
+
+.section-desc{
+  max-width:700px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* ABOUT */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:55px;
+  align-items:center;
+}
+
+.about-text{
+  font-size:13px;
+  color:var(--muted);
+  max-width:680px;
+}
+
+.info-card,.card,.certificate-box,.contact-box{
+  background:linear-gradient(145deg,rgba(18,48,77,.94),rgba(12,35,59,.94));
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+
+.info-card{padding:27px}
+
+.info-card h3{
+  font:600 13px 'Space Grotesk';
+  color:var(--cyan);
+  letter-spacing:1.3px;
+  margin-bottom:13px;
+}
+
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+}
+
+.info-row:last-child{border:0}
+.info-row span{color:var(--muted)}
+
+.info-row strong{
+  text-align:right;
+  max-width:65%;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+.inline-actions{margin-top:27px}
+
+/* CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+  margin-top:30px;
+}
+
+.card{
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  min-width:0;
+}
+
+.card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:38px;
+  height:2px;
+  background:var(--cyan);
+  transition:width .3s;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(104,199,255,.55);
+  box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+.card:hover:before{width:100%}
+
+.card-number{
+  font:600 10px 'Space Grotesk';
+  letter-spacing:1.8px;
+  color:var(--cyan);
+}
+
+.card h3{
+  font:600 16px 'Space Grotesk';
+  margin:13px 0 8px;
+}
+
+.card p{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.status{
+  display:inline-block;
+  margin-top:15px;
+  padding:4px 8px;
+  border:1px solid rgba(104,199,255,.25);
+  color:#9edcff;
+  background:rgba(37,133,223,.08);
+  font-size:9px;
+  letter-spacing:.7px;
+  border-radius:3px;
+}
+
+.software-icon{
+  width:37px;
+  height:37px;
+  border:1px solid rgba(104,199,255,.3);
+  display:grid;
+  place-items:center;
+  color:var(--cyan);
+  font:700 12px 'Space Grotesk';
+  margin-bottom:17px;
+}
+
+/* PROJECTS */
+
+.project-placeholder{
+  min-height:130px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  margin-top:17px;
+  padding:15px;
+  background:
+    linear-gradient(rgba(104,199,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(104,199,255,.07) 1px,transparent 1px),
+    #0a2038;
+  background-size:18px 18px;
+  border:1px dashed rgba(104,199,255,.35);
+  border-radius:4px;
+  color:#a9c5dc;
+  font-size:11px;
+}
+
+.project-placeholder span{
+  display:block;
+  color:var(--cyan);
+  font:10px 'Space Grotesk';
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+/* EDUCATION */
+
+.education-box{
+  margin-top:28px;
+  padding:30px;
+  background:linear-gradient(120deg,#123252,#0d2743);
+  border-left:3px solid var(--cyan);
+  border-top:1px solid var(--line);
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.education-box h3{
+  font:600 20px 'Space Grotesk';
+  margin:10px 0;
+}
+
+.education-box p{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.certificate-box{
+  padding:26px;
+  margin-top:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* CV */
+
+.cv-box{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  padding:32px;
+  margin-top:27px;
+  background:linear-gradient(120deg,#12395d,#0d2948);
+  border:1px solid rgba(104,199,255,.35);
+  border-radius:7px;
+  position:relative;
+  overflow:hidden;
+}
+
+.cv-box:after{
+  content:"CV";
+  position:absolute;
+  right:33%;
+  top:-32px;
+  font:700 130px 'Space Grotesk';
+  color:rgba(255,255,255,.035);
+  pointer-events:none;
+}
+
+.cv-box h3{
+  font:600 19px 'Space Grotesk';
+}
+
+.cv-box p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.cv-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px;
+  position:relative;
+  z-index:1;
+}
+
+/* CONTACT */
+
+.contact-box{
+  padding:30px;
+  margin-top:25px;
+}
+
+.contact-box p{
+  font-size:13px;
+  color:var(--muted);
+  margin:9px 0;
+  overflow-wrap:anywhere;
+}
+
+.contact-box strong{color:var(--white)}
+.contact-box a:hover{color:var(--cyan)}
+
+/* FOOTER */
+
+footer{
+  padding:35px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+footer strong{color:var(--cyan)}
+
+footer .thanks{
+  font:600 16px 'Space Grotesk';
+  color:#eaf5ff;
+  margin-bottom:7px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity,transform;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.delay-1{transition-delay:.10s}
+.delay-2{transition-delay:.20s}
+.delay-3{transition-delay:.30s}
+
+/* TABLET */
+
+@media(max-width:1100px) and (min-width:681px){
+
+  .navbar{
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    padding:14px 0;
+  }
+
+  .nav-links{
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px 17px;
+  }
+
+  .hero{
+    padding:70px 0;
+  }
+
+  .hero-content{
+    width:100%;
+    max-width:650px;
+  }
+
+  .hero h1{
+    font-size:clamp(42px,6vw,65px);
+    letter-spacing:-2px;
+  }
+
+  .hero-role{
+    font-size:12px;
+    letter-spacing:1.3px;
+    line-height:1.8;
+  }
+
+  .hero-description{
+    max-width:520px;
+  }
+
+  .about-grid{
+    gap:30px;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  }
+
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width:680px){
+
+  .container{
+    width:90%;
+  }
+
+  .topbar-content{
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:5px 12px;
+    padding:7px 0;
+    font-size:10px;
+  }
+
+  .navbar{
+    min-height:auto;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    padding:14px 0 16px;
+  }
+
+  .logo{
+    justify-content:center;
+    width:100%;
+  }
+
+  .logo-box{
+    width:40px;
+    height:40px;
+    font-size:16px;
+  }
+
+  .logo-text strong{
+    font-size:14px;
+  }
+
+  .logo-text small{
+    font-size:8px;
+  }
+
+  .nav-links{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    justify-content:center;
+    align-items:center;
+    gap:9px 5px;
+  }
+
+  .nav-links a{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:32px;
+    font-size:10px;
+    text-align:center;
+    white-space:nowrap;
+  }
+
+  .nav-links .nav-cta{
+    display:none;
+  }
+
+  .nav-links a:not(.nav-cta):after{
+    bottom:0;
+  }
+
+  /* MOBILE HERO */
+
+  .hero-wrap::before{
+    width:100%;
+    opacity:.4;
+    background-position:70% center;
+    -webkit-mask-image:none;
+            mask-image:none;
+  }
+
+  .hero-wrap::after{
+    background:
+      linear-gradient(90deg,rgba(7,24,45,.94),rgba(7,24,45,.7)),
+      linear-gradient(0deg,rgba(7,24,45,.8),transparent);
+  }
+
+  .hero{
+    min-height:570px;
+    padding:65px 0;
+  }
+
+  .hero-content{
+    width:100%;
+    max-width:100%;
+  }
+
+  .eyebrow{
+    font-size:9px;
+    letter-spacing:1.3px;
+    padding:7px 10px;
+  }
+
+  .hero h1{
+    font-size:clamp(37px,9vw,43px);
+    letter-spacing:-1.8px;
+  }
+
+  .hero-role{
+    font-size:11px;
+    letter-spacing:1.2px;
+    line-height:1.7;
+  }
+
+  .hero-description{
+    font-size:13px;
+    line-height:1.8;
+  }
+
+  .buttons{
+    gap:10px;
+  }
+
+  .btn{
+    padding:12px 15px;
+    font-size:10px;
+  }
+
+  .hero-meta{
+    font-size:10px;
+    line-height:1.8;
+  }
+
+  /* STRIP */
+
+  .strip{
+    padding:17px 0;
+  }
+
+  .strip-content{
+    justify-content:center;
+    text-align:center;
+    gap:10px 13px;
+    font-size:9px;
+    letter-spacing:1px;
+  }
+
+  /* SECTIONS */
+
+  section.content-section{
+    padding:63px 0;
+  }
+
+  .section-title{
+    font-size:clamp(27px,7vw,34px);
+    letter-spacing:-.8px;
+  }
+
+  .section-desc{
+    font-size:12px;
+  }
+
+  /* ABOUT */
+
+  .about-grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:28px;
+  }
+
+  .about-text{
+    font-size:12px;
+    line-height:1.8;
+  }
+
+  .info-card{
+    padding:20px;
+  }
+
+  .info-row{
+    font-size:10px;
+    gap:10px;
+  }
+
+  .info-row span{
+    flex-shrink:0;
+  }
+
+  .info-row strong{
+    max-width:65%;
+    overflow-wrap:anywhere;
+  }
+
+  .inline-actions{
+    gap:10px;
+  }
+
+  /* CARDS */
+
+  .cards{
+    grid-template-columns:minmax(0,1fr);
+    gap:15px;
+  }
+
+  .card{
+    padding:23px;
+  }
+
+  /* EDUCATION */
+
+  .education-box{
+    padding:23px;
+  }
+
+  .education-box h3{
+    font-size:18px;
+  }
+
+  /* CV */
+
+  .cv-box{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:24px;
+    gap:20px;
+  }
+
+  .cv-box:after{
+    right:5%;
+    font-size:100px;
+  }
+
+  .cv-buttons{
+    width:100%;
+    gap:9px;
+  }
+
+  .cv-buttons .btn{
+    flex:1 1 auto;
+  }
+
+  /* CONTACT */
+
+  .contact-box{
+    padding:22px;
+  }
+
+  .contact-box p{
+    font-size:12px;
+  }
+
+  /* FOOTER */
+
+  footer{
+    padding:30px 18px;
+    font-size:10px;
+  }
+
+  footer .thanks{
+    font-size:15px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:380px){
+
+  .container{
+    width:92%;
+  }
+
+  .nav-links{
+    gap:7px 2px;
+  }
+
+  .nav-links a{
+    font-size:9px;
+  }
+
+  .hero h1{
+    font-size:36px;
+  }
+
+  .hero-role{
+    font-size:10px;
+    letter-spacing:.8px;
+  }
+
+  .hero-description{
+    font-size:12px;
+  }
+
+  .btn{
+    padding:11px 12px;
+    font-size:9px;
+  }
+
+  .info-card{
+    padding:16px;
+  }
+
+  .info-row{
+    font-size:9px;
+  }
+
+  .cv-box{
+    padding:20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce){
+
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="topbar">
+  <div class="container topbar-content">
+    <span>✉ mehrabofficial116@gmail.com</span>
+    <span>⌖ Pabna, Bangladesh</span>
+  </div>
+</div>
+
+<header id="mainHeader">
+  <div class="container navbar">
+
+    <a href="#home" class="logo">
+      <div class="logo-box">MH</div>
+      <div class="logo-text">
+        <strong>MEHRAB HOSSAIN</strong>
+        <small>CIVIL ENGINEERING</small>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#software">Software</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="#cv" class="nav-cta">VIEW CV</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero-wrap" id="home">
+
+  <div class="container hero">
+
+    <div class="hero-content reveal">
+
+      <span class="eyebrow">Civil Engineering Portfolio</span>
+
+      <h1>DESIGNING<br><span>WHAT'S NEXT.</span></h1>
+
+      <div class="hero-role">
+        MEHRAB HOSSAIN MAHIB · CIVIL ENGINEERING STUDENT
+      </div>
+
+      <p class="hero-description">
+        I am a Diploma in Civil Engineering student developing technical skills in CAD drafting, 3D visualization and construction-related documentation. This portfolio presents my learning journey, software knowledge and verified work.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#projects" class="btn btn-primary">
+          Explore My Work <span>↗</span>
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+          Contact Me
+        </a>
+
+      </div>
+
+      <p class="hero-meta">
+        Pabna Govt. Polytechnic Institute <span>·</span> Bangladesh
+      </p>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILL STRIP -->
+
+<div class="strip">
+  <div class="container strip-content">
+    <span>AUTOCAD DRAFTING</span>
+    <b>◆</b>
+    <span>3D MODELLING</span>
+    <b>◆</b>
+    <span>CONSTRUCTION TECHNOLOGY</span>
+    <b>◆</b>
+    <span>TECHNICAL DOCUMENTATION</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="content-section" id="about">
+<div class="container">
+
+  <div class="about-grid">
+
+    <div class="reveal">
+
+      <div class="section-label">01 — ABOUT ME</div>
+
+      <h2 class="section-title">
+        BUILDING MY<br><span>ENGINEERING PATH.</span>
+      </h2>
+
+      <p class="about-text">
+        I am a Diploma in Civil Engineering student building practical skills in technical drawing, 3D visualization and construction-related documentation. This website showcases my learning progress and verified project work.
+      </p>
+
+      <br>
+
+      <p class="about-text">
+        My goal is to continuously improve my technical knowledge and develop a professional career in Civil Engineering.
+      </p>
+
+      <br>
+
+      <p class="about-text">
+        Career interests: AutoCAD Drafting · Architectural Design · 3D Modelling · Structural Engineering · Construction Technology.
+      </p>
+
+    </div>
+
+    <div class="info-card reveal delay-2">
+
+      <h3>PROFILE INFORMATION</h3>
+
+      <div class="info-row">
+        <span>Full Name</span>
+        <strong>Mehrab Hossain Mahib</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Department</span>
+        <strong>Construction Technology (Civil Engineering)</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Qualification</span>
+        <strong>Diploma Student</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Semester</span>
+        <strong>6th Semester</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Session</span>
+        <strong>2023–24</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Location</span>
+        <strong>Pabna, Bangladesh</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="buttons inline-actions reveal">
+
+    <a class="btn btn-primary"
+       href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
+       target="_blank" rel="noopener">
+       VIEW MY CV ↗
+    </a>
+
+    <a class="btn btn-outline"
+       href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
+       target="_blank" rel="noopener">
+       DOWNLOAD CV ↓
+    </a>
+
+  </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="content-section" id="skills">
+<div class="container">
+
+  <div class="section-label reveal">02 — CORE CAPABILITIES</div>
+
+  <h2 class="section-title reveal">
+    AREAS OF <span>DEVELOPMENT.</span>
+  </h2>
+
+  <p class="section-desc reveal">
+    Technical areas I am studying and developing as part of my Civil Engineering journey.
+  </p>
+
+  <div class="cards">
+
+    <article class="card reveal">
+      <span class="card-number">01 / CAD</span>
+      <h3>CAD Drafting</h3>
+      <p>Developing skills in plans, elevations, sections, dimensions, layers and drawing layouts.</p>
+      <span class="status">SKILL DEVELOPMENT</span>
+    </article>
+
+    <article class="card reveal delay-1">
+      <span class="card-number">02 / 3D</span>
+      <h3>3D Modelling</h3>
+      <p>Learning building massing, openings, materials and 3D presentation views.</p>
+      <span class="status">SKILL DEVELOPMENT</span>
+    </article>
+
+    <article class="card reveal delay-2">
+      <span class="card-number">03 / BOQ</span>
+      <h3>Estimation &amp; BOQ</h3>
+      <p>Learning quantity take-off, rate analysis fundamentals and BOQ documentation.</p>
+      <span class="status">LEARNING</span>
+    </article>
+
+    <article class="card reveal">
+      <span class="card-number">04 / SITE</span>
+      <h3>Construction Technology</h3>
+      <p>Studying construction materials, methods, technical drawings and site documentation.</p>
+      <span class="status">ACADEMIC KNOWLEDGE</span>
+    </article>
+
+    <article class="card reveal delay-1">
+      <span class="card-number">05 / STRUCTURE</span>
+      <h3>Structural Engineering</h3>
+      <p>Building foundational knowledge of structural systems and analysis concepts.</p>
+      <span class="status">LEARNING</span>
+    </article>
+
+    <article class="card reveal delay-2">
+      <span class="card-number">06 / DOCUMENTS</span>
+      <h3>Technical Documentation</h3>
+      <p>Developing organized technical notes, drawings and engineering documents.</p>
+      <span class="status">IN DEVELOPMENT</span>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- SOFTWARE -->
+
+<section class="content-section" id="software">
+<div class="container">
+
+  <div class="section-label reveal">03 — DIGITAL TOOLS</div>
+
+  <h2 class="section-title reveal">
+    SOFTWARE <span>KNOWLEDGE.</span>
+  </h2>
+
+  <p class="section-desc reveal">
+    Software tools I am learning and exploring for engineering and design work. Skill levels will be updated as I gain experience.
+  </p>
+
+  <div class="cards">
+
+    <article class="card reveal">
+      <div class="software-icon">AC</div>
+      <span class="card-number">01 / DRAFTING</span>
+      <h3>AutoCAD</h3>
+      <p>2D drafting, drawing setup and technical documentation practice.</p>
+      <span class="status">LEARNING / DEVELOPING</span>
+    </article>
+
+    <article class="card reveal delay-1">
+      <div class="software-icon">SU</div>
+      <span class="card-number">02 / MODELLING</span>
+      <h3>SketchUp</h3>
+      <p>3D building modelling and visualization practice.</p>
+      <span class="status">LEARNING / DEVELOPING</span>
+    </article>
+
+    <article class="card reveal delay-2">
+      <div class="software-icon">XL</div>
+      <span class="card-number">03 / WORKSHEETS</span>
+      <h3>MS Excel</h3>
+      <p>Building spreadsheet skills for organized engineering data.</p>
+      <span class="status">LEARNING / DEVELOPING</span>
+    </article>
+
+    <article class="card reveal">
+      <div class="software-icon">ET</div>
+      <span class="card-number">04 / ANALYSIS</span>
+      <h3>ETABS</h3>
+      <p>Beginner-level exploration of structural analysis and design concepts.</p>
+      <span class="status">BEGINNER</span>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="content-section" id="projects">
+<div class="container">
+
+  <div class="section-label reveal">04 — WORK SHOWCASE</div>
+
+  <h2 class="section-title reveal">
+    SELECTED <span>PROJECTS.</span>
+  </h2>
+
+  <p class="section-desc reveal">
+    This section is reserved for completed work. Add your own drawings, models and supporting details as each project is ready.
+  </p>
+
+  <div class="cards">
+
+    <article class="card reveal">
+      <span class="card-number">PROJECT 01</span>
+      <h3>AutoCAD 2D Building Plan</h3>
+      <p>Add drawing scale, units, software details and a short project description when ready.</p>
+      <div class="project-placeholder">
+        PROJECT DRAWING
+        <span>ADD YOUR PLAN / ELEVATION IMAGE</span>
+      </div>
+    </article>
+
+    <article class="card reveal delay-1">
+      <span class="card-number">PROJECT 02</span>
+      <h3>SketchUp 3D Building Model</h3>
+      <p>Show modelling details, materials, views and the purpose of the model.</p>
+      <div class="project-placeholder">
+        3D MODEL PREVIEW
+        <span>ADD YOUR MODEL IMAGES</span>
+      </div>
+    </article>
+
+    <article class="card reveal delay-2">
+      <span class="card-number">PROJECT 03</span>
+      <h3>Estimation &amp; BOQ</h3>
+      <p>When completed, explain the quantity take-off, assumptions and workbook.</p>
+      <div class="project-placeholder">
+        ESTIMATION SHEET
+        <span>ADD A BOQ SCREENSHOT</span>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section class="content-section" id="education">
+<div class="container">
+
+  <div class="section-label reveal">05 — EDUCATION</div>
+
+  <h2 class="section-title reveal">
+    ACADEMIC <span>BACKGROUND.</span>
+  </h2>
+
+  <div class="education-box reveal">
+    <span class="card-number">DIPLOMA IN ENGINEERING</span>
+    <h3>Diploma in Civil Engineering</h3>
+    <p>Pabna Govt. Polytechnic Institute</p>
+    <p>Session: 2023–24</p>
+    <p>Status: Diploma in Civil Engineering Student | 6th Semester</p>
+  </div>
+
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+
+<section class="content-section" id="certificates">
+<div class="container">
+
+  <div class="section-label reveal">06 — ACHIEVEMENTS</div>
+
+  <h2 class="section-title reveal">
+    CERTIFICATES &amp; <span>LEARNING.</span>
+  </h2>
+
+  <div class="certificate-box reveal">
+    Add verified certificates, course completions and relevant academic achievements here.
+    <br><br>
+    [Certificate title] · [Issuing organization] · [Year]
+  </div>
+
+</div>
+</section>
+
+<!-- CV -->
+
+<section class="content-section" id="cv">
+<div class="container">
+
+  <div class="section-label reveal">07 — RESUME</div>
+
+  <h2 class="section-title reveal">
+    MY <span>CURRICULUM VITAE.</span>
+  </h2>
+
+  <p class="section-desc reveal">
+    Explore my CV online or download a copy for your reference.
+  </p>
+
+  <div class="cv-box reveal">
+
+    <div>
+      <h3>Mehrab Hossain Mahib</h3>
+      <p>Civil Engineering Student · Professional CV</p>
+    </div>
+
+    <div class="cv-buttons">
+
+      <a class="btn btn-outline"
+         href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
+         target="_blank" rel="noopener">
+         VIEW CV ↗
+      </a>
+
+      <a class="btn btn-primary"
+         href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
+         target="_blank" rel="noopener">
+         DOWNLOAD CV ↓
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="content-section" id="contact">
+<div class="container">
+
+  <div class="section-label reveal">08 — GET IN TOUCH</div>
+
+  <h2 class="section-title reveal">
+    LET'S <span>CONNECT.</span>
+  </h2>
+
+  <div class="contact-box reveal">
+
+    <p>
+      <strong>Email:</strong>
+      <a href="mailto:mehrabofficial116@gmail.com">
+        mehrabofficial116@gmail.com
+      </a>
+    </p>
+
+    <p><strong>Phone:</strong> [Add phone number]</p>
+
+    <p><strong>Location:</strong> Pabna, Bangladesh</p>
+
+    <p><strong>Links:</strong> [LinkedIn] · [Behance] · [Google Drive]</p>
+
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p class="thanks">Thank You for Visiting!</p>
+
+  <p>
+    Thank you for taking the time to explore my portfolio.
+    I hope you enjoyed learning about my journey in Civil Engineering.
+  </p>
+
+  <br>
+
+  <p>
+    © 2026 <strong>Mehrab Hossain Mahib.</strong>
+    All Rights Reserved.
+  </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// 1. Scroll reveal animation
+
+const revealItems = document.querySelectorAll('.reveal');
+
+if('IntersectionObserver' in window){
+
+  const observer = new IntersectionObserver((entries,obs)=>{
+
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+
+      }
+
+    });
+
+  },{
+    threshold:0.12,
+    rootMargin:'0px 0px -35px 0px'
+  });
+
+  revealItems.forEach(item=>observer.observe(item));
+
+}else{
+
+  revealItems.forEach(item=>item.classList.add('visible'));
+
+}
+
+
+// 2. Scroll progress
+
+const progressBar = document.getElementById('scrollProgress');
+
+function updateProgress(){
+
+  const scrollTop = window.scrollY;
+
+  const scrollHeight =
+    document.documentElement.scrollHeight-window.innerHeight;
+
+  const progress =
+    scrollHeight>0 ? (scrollTop/scrollHeight)*100 : 0;
+
+  progressBar.style.width=progress+'%';
+
+}
+
+window.addEventListener('scroll',updateProgress,{passive:true});
+
+
+// 3. Navbar scroll effect
+
+const header=document.getElementById('mainHeader');
+
+function updateHeader(){
+
+  if(window.scrollY>40){
+    header.classList.add('scrolled');
+  }else{
+    header.classList.remove('scrolled');
+  }
+
+}
+
+window.addEventListener('scroll',updateHeader,{passive:true});
+
+
+// 4. Active navigation
+
+const sections=document.querySelectorAll(
+  'main section[id],.hero-wrap[id]'
+);
+
+const navLinks=document.querySelectorAll(
+  '.nav-links a:not(.nav-cta)'
+);
+
+if('IntersectionObserver' in window){
+
+  const sectionObserver=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        navLinks.forEach(link=>{
+
+          link.classList.toggle(
+            'active',
+            link.getAttribute('href')==='#'+entry.target.id
+          );
+
+        });
+
+      }
+
+    });
+
+  },{
+    rootMargin:'-25% 0px -60% 0px'
+  });
+
+  sections.forEach(section=>{
+    sectionObserver.observe(section);
+  });
+
+}
+
+</script>
+
+</body>
+</html>
