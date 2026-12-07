@@ -8,603 +8,824 @@
 <title>Mehrab Hossain Mahib | Civil Engineering Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#111a29;
-  --panel:#192638;
-  --panel2:#1d2c40;
-  --blue:#2389ed;
-  --cyan:#55b9ff;
-  --white:#f4f7fc;
-  --muted:#a1aec0;
-  --line:rgba(255,255,255,.12);
+:root{
+  --navy:#07182d;
+  --navy2:#0b2340;
+  --panel:#102b49;
+  --panel2:#143555;
+  --blue:#2585df;
+  --cyan:#68c7ff;
+  --white:#f4f8fc;
+  --muted:#a9bbce;
+  --line:rgba(158,199,232,.17);
+  --gold:#d6b879;
 }
 
-* {
+*{
   margin:0;
   padding:0;
   box-sizing:border-box;
   scroll-behavior:smooth;
 }
 
-body {
-  font-family:'Inter',sans-serif;
-  background:var(--bg);
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy);
   color:var(--white);
   line-height:1.7;
+  overflow-x:hidden;
 }
 
-a {
-  text-decoration:none;
-  color:inherit;
-}
+a{text-decoration:none;color:inherit}
 
-.container {
-  width:min(1120px,90%);
+button,a{-webkit-tap-highlight-color:transparent}
+
+.container{
+  width:min(1160px,90%);
   margin:auto;
+}
+
+::selection{
+  background:var(--cyan);
+  color:var(--navy);
+}
+
+/* SCROLL PROGRESS */
+
+.scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  width:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  z-index:1000;
+  box-shadow:0 0 12px rgba(104,199,255,.5);
 }
 
 /* TOP BAR */
 
-.topbar {
-  background:#0d1522;
+.topbar{
+  background:#041020;
   border-bottom:1px solid var(--line);
-  padding:8px 0;
+  font-size:11px;
+  color:var(--muted);
 }
 
-.topbar-content {
+.topbar-content{
+  min-height:35px;
   display:flex;
   justify-content:flex-end;
+  align-items:center;
   gap:25px;
-  color:var(--muted);
-  font-size:11px;
 }
 
 /* NAVIGATION */
 
-header {
+header{
   position:sticky;
   top:0;
   z-index:100;
-  background:rgba(17,26,41,.96);
-  backdrop-filter:blur(14px);
+  background:rgba(7,24,45,.91);
+  backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
+  transition:background .3s,box-shadow .3s;
 }
 
-.navbar {
-  min-height:85px;
+header.scrolled{
+  background:rgba(4,16,32,.97);
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+.navbar{
+  min-height:78px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
+  gap:22px;
 }
 
-.logo {
+.logo{
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:12px;
+  flex-shrink:0;
 }
 
-.logo-box {
-  width:46px;
-  height:46px;
-  border:2px solid var(--cyan);
+.logo-box{
+  width:45px;
+  height:45px;
   display:grid;
   place-items:center;
-  font-size:21px;
-  font-weight:800;
+  border:1px solid var(--cyan);
   color:var(--cyan);
+  font:700 18px 'Space Grotesk';
+  position:relative;
 }
 
-.logo-text strong {
+.logo-box:after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid rgba(104,199,255,.25);
+}
+
+.logo-text strong{
   display:block;
-  font-size:13px;
+  font:700 13px 'Space Grotesk';
   letter-spacing:1px;
 }
 
-.logo-text small {
+.logo-text small{
   display:block;
   color:var(--muted);
   font-size:9px;
   letter-spacing:2px;
 }
 
-.nav-links {
+.nav-links{
   display:flex;
   align-items:center;
-  gap:23px;
+  gap:21px;
 }
 
-.nav-links a {
-  color:#b7c3d2;
+.nav-links a{
   font-size:11px;
-  transition:.3s;
+  color:#c1d0df;
+  transition:color .25s;
+  position:relative;
 }
 
-.nav-links a:hover {
+.nav-links a:not(.nav-cta):after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:var(--cyan);
+  transition:width .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
   color:var(--cyan);
 }
 
-.nav-cta {
-  padding:9px 15px;
+.nav-links a:hover:after,
+.nav-links a.active:after{
+  width:100%;
+}
+
+.nav-cta{
+  padding:9px 14px;
   border:1px solid var(--blue);
-  border-radius:5px;
   color:var(--cyan)!important;
+  border-radius:4px;
 }
 
 /* HERO */
 
-.hero {
-  min-height:570px;
+.hero-wrap{
+  position:relative;
+  isolation:isolate;
+  background:
+    linear-gradient(rgba(48,130,190,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(48,130,190,.055) 1px,transparent 1px),
+    radial-gradient(ellipse at 78% 45%,rgba(25,105,170,.20),transparent 42%);
+  background-size:34px 34px,34px 34px,auto;
+}
+
+.hero{
+  min-height:650px;
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:1.02fr .98fr;
   align-items:center;
   gap:55px;
-  padding:65px 0;
+  padding:75px 0;
 }
 
-.tag {
-  display:inline-block;
-  padding:5px 13px;
-  border-radius:30px;
-  background:rgba(35,137,237,.12);
-  border:1px solid rgba(35,137,237,.35);
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 13px;
+  border:1px solid rgba(104,199,255,.28);
+  background:rgba(37,133,223,.10);
   color:var(--cyan);
   font-size:10px;
-  letter-spacing:1.5px;
-  margin-bottom:22px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  margin-bottom:24px;
 }
 
-.hero h1 {
-  font-size:clamp(39px,5.5vw,65px);
-  line-height:1.08;
-  letter-spacing:-2px;
-  font-weight:900;
+.eyebrow:before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
 }
 
-.hero h1 span {
-  color:var(--blue);
+.hero h1{
+  font:700 clamp(42px,5.4vw,70px)/1.04 'Space Grotesk';
+  letter-spacing:-2.8px;
 }
 
-.hero-description {
+.hero h1 span{color:var(--cyan)}
+
+.hero-role{
+  font:600 14px 'Space Grotesk';
+  letter-spacing:2px;
+  color:#d4e4f3;
+  margin-top:17px;
+}
+
+.hero-description{
+  max-width:520px;
   color:var(--muted);
-  font-size:13px;
-  max-width:490px;
-  margin:22px 0 27px;
+  font-size:14px;
+  margin:20px 0 27px;
 }
 
-.hero-institute {
-  color:#b4c5d8;
-  font-size:11px;
-  margin-top:23px;
-}
-
-.buttons {
+.buttons{
   display:flex;
   flex-wrap:wrap;
   gap:12px;
 }
 
-.btn {
-  display:inline-block;
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
   padding:12px 19px;
-  border-radius:5px;
+  border-radius:4px;
   font-size:11px;
   font-weight:700;
-  transition:.3s;
+  letter-spacing:.3px;
+  transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;
   cursor:pointer;
 }
 
-.btn-primary {
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.btn-primary{
   background:var(--blue);
-  color:white;
+  color:#fff;
+  border:1px solid var(--blue);
+  box-shadow:0 8px 24px rgba(37,133,223,.18);
 }
 
-.btn-primary:hover {
-  background:#0872d8;
-  transform:translateY(-2px);
+.btn-primary:hover{
+  background:#1672c9;
+  box-shadow:0 12px 30px rgba(37,133,223,.3);
 }
 
-.btn-outline {
-  border:1px solid var(--line);
-  color:white;
+.btn-outline{
+  border:1px solid rgba(190,215,237,.35);
+  color:#eef6ff;
 }
 
-.btn-outline:hover {
+.btn-outline:hover{
   border-color:var(--cyan);
   color:var(--cyan);
 }
 
+.hero-meta{
+  margin-top:27px;
+  color:#b7c9dc;
+  font-size:11px;
+}
+
+.hero-meta span{color:var(--cyan)}
+
 /* BLUEPRINT */
 
-.blueprint {
-  height:390px;
+.blueprint-frame{
+  height:440px;
   position:relative;
   display:grid;
   place-items:center;
-  overflow:hidden;
-  border:1px solid rgba(35,137,237,.45);
+  border:1px solid rgba(104,199,255,.35);
   background:
-    linear-gradient(rgba(35,137,237,.13) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(35,137,237,.13) 1px,transparent 1px);
-  background-size:34px 34px;
+    linear-gradient(rgba(104,199,255,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(104,199,255,.10) 1px,transparent 1px),
+    linear-gradient(145deg,rgba(16,53,85,.72),rgba(5,22,42,.88));
+  background-size:26px 26px,26px 26px,auto;
+  box-shadow:0 25px 70px rgba(0,0,0,.2);
+  overflow:hidden;
+  animation:float 7s ease-in-out infinite;
 }
 
-.blueprint:before {
+.blueprint-frame:before{
   content:"";
   position:absolute;
   inset:12px;
-  border:1px solid rgba(85,185,255,.16);
+  border:1px solid rgba(104,199,255,.2);
   pointer-events:none;
 }
 
-.blueprint svg {
-  width:90%;
-  max-height:340px;
-}
-
-.blueprint-label {
+.blueprint-frame:after{
+  content:"";
   position:absolute;
-  bottom:17px;
-  right:18px;
-  color:var(--cyan);
-  font-size:9px;
-  letter-spacing:2px;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:rgba(37,133,223,.09);
+  filter:blur(55px);
+  animation:glow 5s ease-in-out infinite alternate;
 }
 
-/* FEATURE STRIP */
-
-.strip {
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:19px 0;
-  overflow:hidden;
+.blueprint-frame svg{
+  width:94%;
+  max-height:365px;
+  filter:drop-shadow(0 0 8px rgba(61,169,235,.16));
+  position:relative;
+  z-index:1;
 }
 
-.strip-content {
+.drawing-caption{
+  position:absolute;
+  bottom:19px;
+  left:22px;
+  right:22px;
   display:flex;
   justify-content:space-between;
+  gap:10px;
+  color:var(--cyan);
+  font:10px 'Space Grotesk';
+  letter-spacing:1.4px;
+  z-index:2;
+}
+
+.drawing-corner{
+  position:absolute;
+  top:23px;
+  right:23px;
+  color:#9cc9e8;
+  font:9px 'Space Grotesk';
+  letter-spacing:1.5px;
+  z-index:2;
+}
+
+.float-label{
+  position:absolute;
+  padding:9px 12px;
+  background:#0a223c;
+  border:1px solid rgba(104,199,255,.35);
+  color:#d9efff;
+  font-size:9px;
+  letter-spacing:1px;
+  box-shadow:0 10px 25px #061526;
+  z-index:3;
+}
+
+.float-label.one{left:-15px;top:18%}
+.float-label.two{right:-15px;bottom:19%}
+
+/* STRIP */
+
+.strip{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(10,35,61,.65);
+  padding:18px 0;
+}
+
+.strip-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   flex-wrap:wrap;
-  gap:18px;
-  color:#a0afc1;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:2px;
+  gap:15px;
+  color:#b5c9dc;
+  font:600 10px 'Space Grotesk';
+  letter-spacing:1.5px;
+}
+
+.strip-content b{
+  color:var(--cyan);
+  font-weight:400;
 }
 
 /* SECTIONS */
 
-section.content-section {
-  padding:82px 0;
+section.content-section{
+  padding:88px 0;
   border-bottom:1px solid var(--line);
+  position:relative;
 }
 
-.section-label {
+.section-label{
+  font:600 10px 'Space Grotesk';
+  letter-spacing:2.8px;
   color:var(--cyan);
-  font-size:10px;
-  letter-spacing:3px;
-  margin-bottom:12px;
+  margin-bottom:13px;
 }
 
-.section-title {
-  font-size:clamp(28px,4vw,39px);
-  line-height:1.2;
-  font-weight:800;
-  margin-bottom:19px;
+.section-title{
+  font:700 clamp(29px,4vw,42px)/1.15 'Space Grotesk';
+  letter-spacing:-1.2px;
+  margin-bottom:17px;
 }
 
-.section-title span {
-  color:var(--blue);
-}
+.section-title span{color:var(--cyan)}
 
-.section-desc {
-  max-width:690px;
+.section-desc{
+  max-width:700px;
   color:var(--muted);
   font-size:13px;
 }
 
 /* ABOUT */
 
-.about-grid {
+.about-grid{
   display:grid;
-  grid-template-columns:1.2fr .8fr;
+  grid-template-columns:1.15fr .85fr;
+  gap:55px;
   align-items:center;
-  gap:45px;
 }
 
-.about-text {
-  color:var(--muted);
+.about-text{
   font-size:13px;
+  color:var(--muted);
+  max-width:680px;
 }
 
-.info-card {
-  padding:27px;
-  background:var(--panel);
+.info-card,.card,.certificate-box,.contact-box{
+  background:linear-gradient(145deg,rgba(18,48,77,.94),rgba(12,35,59,.94));
   border:1px solid var(--line);
   border-radius:7px;
 }
 
-.info-card h3 {
+.info-card{padding:27px}
+
+.info-card h3{
+  font:600 13px 'Space Grotesk';
   color:var(--cyan);
-  font-size:14px;
-  margin-bottom:15px;
+  letter-spacing:1.3px;
+  margin-bottom:13px;
 }
 
-.info-row {
+.info-row{
   display:flex;
   justify-content:space-between;
-  gap:12px;
+  gap:15px;
   padding:11px 0;
   border-bottom:1px solid var(--line);
   font-size:11px;
 }
 
-.info-row:last-child {
-  border:0;
-}
+.info-row:last-child{border:0}
+.info-row span{color:var(--muted)}
 
-.info-row span:first-child {
-  color:var(--muted);
-}
-
-.info-row strong {
+.info-row strong{
   text-align:right;
+  max-width:65%;
+  font-weight:600;
 }
+
+.inline-actions{margin-top:27px}
 
 /* CARDS */
 
-.cards {
+.cards{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:17px;
   margin-top:30px;
 }
 
-.card {
-  padding:24px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:7px;
-  transition:.3s;
+.card{
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
 }
 
-.card:hover {
-  border-color:var(--blue);
-  transform:translateY(-5px);
+.card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:38px;
+  height:2px;
+  background:var(--cyan);
+  transition:width .3s;
 }
 
-.card-number {
+.card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(104,199,255,.55);
+  box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+.card:hover:before{width:100%}
+
+.card-number{
+  font:600 10px 'Space Grotesk';
+  letter-spacing:1.8px;
   color:var(--cyan);
-  font-size:10px;
-  letter-spacing:2px;
 }
 
-.card h3 {
-  font-size:15px;
-  margin:12px 0 9px;
-  color:var(--white);
+.card h3{
+  font:600 16px 'Space Grotesk';
+  margin:13px 0 8px;
 }
 
-.card p {
+.card p{
   font-size:12px;
   color:var(--muted);
 }
 
-/* SOFTWARE */
-
-.software-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:28px;
+.status{
+  display:inline-block;
+  margin-top:15px;
+  padding:4px 8px;
+  border:1px solid rgba(104,199,255,.25);
+  color:#9edcff;
+  background:rgba(37,133,223,.08);
+  font-size:9px;
+  letter-spacing:.7px;
+  border-radius:3px;
 }
 
-.software {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:5px;
-  padding:12px 19px;
-  color:#d7e5f4;
-  font-size:12px;
-  transition:.3s;
-}
-
-.software:hover {
-  border-color:var(--blue);
+.software-icon{
+  width:37px;
+  height:37px;
+  border:1px solid rgba(104,199,255,.3);
+  display:grid;
+  place-items:center;
   color:var(--cyan);
+  font:700 12px 'Space Grotesk';
+  margin-bottom:17px;
 }
 
 /* PROJECTS */
 
-.project-placeholder {
-  min-height:125px;
+.project-placeholder{
+  min-height:130px;
   display:grid;
   place-items:center;
-  margin-top:15px;
-  padding:15px;
   text-align:center;
-  background:#111f31;
-  border:1px dashed rgba(85,185,255,.4);
-  border-radius:5px;
-  color:var(--muted);
+  margin-top:17px;
+  padding:15px;
+  background:
+    linear-gradient(rgba(104,199,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(104,199,255,.07) 1px,transparent 1px),
+    #0a2038;
+  background-size:18px 18px;
+  border:1px dashed rgba(104,199,255,.35);
+  border-radius:4px;
+  color:#a9c5dc;
   font-size:11px;
+}
+
+.project-placeholder span{
+  display:block;
+  color:var(--cyan);
+  font:10px 'Space Grotesk';
+  letter-spacing:1px;
+  margin-top:5px;
 }
 
 /* EDUCATION */
 
-.education-box {
-  margin-top:27px;
-  padding:28px;
-  background:var(--panel);
-  border-left:3px solid var(--blue);
+.education-box{
+  margin-top:28px;
+  padding:30px;
+  background:linear-gradient(120deg,#123252,#0d2743);
+  border-left:3px solid var(--cyan);
+  border-top:1px solid var(--line);
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
 
-.education-box h3 {
-  font-size:18px;
-  margin:9px 0;
+.education-box h3{
+  font:600 20px 'Space Grotesk';
+  margin:10px 0;
 }
 
-.education-box p {
+.education-box p{
   font-size:12px;
   color:var(--muted);
 }
 
-/* CERTIFICATES */
-
-.certificate-box {
+.certificate-box{
   padding:26px;
   margin-top:25px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:7px;
   color:var(--muted);
   font-size:13px;
 }
 
 /* CV */
 
-.cv-box {
+.cv-box{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:25px;
   padding:32px;
   margin-top:27px;
-  background:linear-gradient(120deg,#192d46,#14243a);
-  border:1px solid rgba(35,137,237,.4);
+  background:linear-gradient(120deg,#12395d,#0d2948);
+  border:1px solid rgba(104,199,255,.35);
   border-radius:7px;
+  position:relative;
+  overflow:hidden;
 }
 
-.cv-box h3 {
-  font-size:18px;
+.cv-box:after{
+  content:"CV";
+  position:absolute;
+  right:33%;
+  top:-32px;
+  font:700 130px 'Space Grotesk';
+  color:rgba(255,255,255,.035);
+  pointer-events:none;
 }
 
-.cv-box p {
+.cv-box h3{
+  font:600 19px 'Space Grotesk';
+}
+
+.cv-box p{
   font-size:12px;
   color:var(--muted);
   margin-top:6px;
 }
 
-.cv-buttons {
+.cv-buttons{
   display:flex;
   flex-wrap:wrap;
   gap:11px;
+  position:relative;
+  z-index:1;
 }
 
 /* CONTACT */
 
-.contact-box {
-  margin-top:25px;
+.contact-box{
   padding:30px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:7px;
+  margin-top:25px;
 }
 
-.contact-box p {
-  color:var(--muted);
+.contact-box p{
   font-size:13px;
-  margin:8px 0;
+  color:var(--muted);
+  margin:9px 0;
 }
 
-.contact-box strong {
-  color:var(--white);
-}
+.contact-box strong{color:var(--white)}
+.contact-box a:hover{color:var(--cyan)}
 
 /* FOOTER */
 
-footer {
-  padding:30px 20px;
+footer{
+  padding:35px 20px;
   text-align:center;
   color:var(--muted);
   font-size:11px;
 }
 
-footer strong {
-  color:var(--cyan);
+footer strong{color:var(--cyan)}
+
+footer .thanks{
+  font:600 16px 'Space Grotesk';
+  color:#eaf5ff;
+  margin-bottom:7px;
+}
+
+/* PROFESSIONAL SCROLL ANIMATION */
+
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:
+    opacity .8s ease,
+    transform .8s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity,transform;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.delay-1{transition-delay:.10s}
+.delay-2{transition-delay:.20s}
+.delay-3{transition-delay:.30s}
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
+}
+
+@keyframes glow{
+  from{opacity:.4;transform:scale(.8)}
+  to{opacity:1;transform:scale(1.3)}
 }
 
 /* RESPONSIVE */
 
-@media(max-width:900px) {
-  .navbar {
+@media(max-width:950px){
+  .navbar{
     flex-wrap:wrap;
-    padding:14px 0;
+    padding:13px 0;
   }
 
-  .nav-links {
+  .nav-links{
     gap:13px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
   }
 
-  .hero {
-    gap:30px;
-  }
+  .hero{gap:30px}
 
-  .about-grid {
+  .about-grid{
     grid-template-columns:1fr;
+    gap:30px;
   }
 }
 
-@media(max-width:650px) {
-  .topbar-content {
+@media(max-width:680px){
+  .topbar-content{
     justify-content:center;
     flex-wrap:wrap;
-    gap:8px 18px;
+    gap:5px 15px;
+    padding:7px 0;
   }
 
-  .navbar {
+  .navbar{justify-content:center}
+
+  .nav-links{
     justify-content:center;
+    gap:10px 15px;
   }
 
-  .nav-links {
-    justify-content:center;
-    flex-wrap:wrap;
-  }
+  .nav-links a{font-size:10px}
+  .nav-cta{display:none}
 
-  .nav-links a {
-    font-size:10px;
-  }
-
-  .nav-cta {
-    display:none;
-  }
-
-  .hero {
+  .hero{
     grid-template-columns:1fr;
-    padding:48px 0;
+    padding:55px 0;
+    gap:42px;
+    min-height:auto;
   }
 
-  .hero h1 {
-    font-size:43px;
-  }
+  .hero h1{font-size:46px}
 
-  .blueprint {
-    height:300px;
-  }
+  .blueprint-frame{height:320px}
 
-  .cards {
-    grid-template-columns:1fr;
-  }
+  .float-label.one{left:5px}
+  .float-label.two{right:5px}
 
-  .strip-content {
+  .strip-content{
     justify-content:center;
     text-align:center;
+    gap:12px 18px;
   }
 
-  .cv-box {
+  section.content-section{padding:63px 0}
+
+  .cards{grid-template-columns:1fr}
+
+  .cv-box{
     flex-direction:column;
     align-items:flex-start;
-    padding:23px;
+    padding:24px;
   }
 
-  section.content-section {
-    padding:58px 0;
+  .cv-box:after{
+    right:5%;
+    font-size:100px;
   }
 
-  .info-row {
-    font-size:10px;
+  .info-row{font-size:10px}
+  .info-row strong{max-width:62%}
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
   }
 }
 </style>
@@ -612,7 +833,7 @@ footer strong {
 
 <body>
 
-<!-- TOP BAR -->
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <div class="topbar">
   <div class="container topbar-content">
@@ -621,14 +842,11 @@ footer strong {
   </div>
 </div>
 
-<!-- HEADER -->
-
-<header>
+<header id="mainHeader">
   <div class="container navbar">
 
     <a href="#home" class="logo">
       <div class="logo-box">MH</div>
-
       <div class="logo-text">
         <strong>MEHRAB HOSSAIN</strong>
         <small>CIVIL ENGINEERING</small>
@@ -640,7 +858,7 @@ footer strong {
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#software">Software</a>
-      <a href="#projects">Portfolio</a>
+      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
       <a href="#cv" class="nav-cta">VIEW CV</a>
@@ -651,519 +869,462 @@ footer strong {
 
 <main>
 
-<!-- HERO -->
+<!-- HERO SECTION -->
 
-<div class="container hero" id="home">
+<div class="hero-wrap" id="home">
+  <div class="container hero">
 
-  <div>
+    <div class="reveal">
+      <span class="eyebrow">Civil Engineering Portfolio</span>
 
-    <span class="tag">◆ CIVIL ENGINEERING PORTFOLIO</span>
+      <h1>DESIGNING<br><span>WHAT'S NEXT.</span></h1>
 
-    <h1>
-      ENGINEERING<br>
-      <span>MY FUTURE.</span>
-    </h1>
+      <div class="hero-role">
+        MEHRAB HOSSAIN MAHIB · CIVIL ENGINEERING STUDENT
+      </div>
 
-    <p class="hero-description">
-      I am Mehrab Hossain Mahib, a Diploma in Civil Engineering
-      student building practical skills in architectural design,
-      technical drawing, 3D visualization and construction-related
-      documentation.
-    </p>
+      <p class="hero-description">
+        I am a Diploma in Civil Engineering student developing technical skills in CAD drafting, 3D visualization and construction-related documentation. This portfolio presents my learning journey, software knowledge and verified work.
+      </p>
 
-    <div class="buttons">
-      <a href="#projects" class="btn btn-primary">
-        Explore My Work →
-      </a>
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">
+          Explore My Work <span>↗</span>
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          Contact Me
+        </a>
+      </div>
 
-      <a href="#contact" class="btn btn-outline">
-        Contact Me
-      </a>
+      <p class="hero-meta">
+        Pabna Govt. Polytechnic Institute <span>·</span> Bangladesh
+      </p>
     </div>
 
-    <p class="hero-institute">
-      Pabna Govt. Polytechnic Institute · Bangladesh
-    </p>
+    <div class="blueprint-frame reveal delay-2">
 
-  </div>
+      <div class="drawing-corner">TECHNICAL DRAWING / A-01</div>
 
-  <!-- ENGINEERING BLUEPRINT -->
+      <div class="float-label one">STRUCTURAL STUDY</div>
+      <div class="float-label two">DESIGN · DETAIL · BUILD</div>
 
-  <div class="blueprint">
+      <svg viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Architectural building blueprint illustration">
 
-    <svg viewBox="0 0 400 340"
-         fill="none"
-         xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#68c7ff" stroke-width="1.5">
+          <path d="M90 295V135L220 65L350 135V295H90Z"/>
+          <path d="M70 295H370M105 295V150L220 88L335 150V295"/>
+          <path d="M145 295V168H190V295M250 295V168H295V295"/>
+          <path d="M105 150H335M105 198H335M105 245H335"/>
+          <path d="M145 150V198M190 150V198M250 150V198M295 150V198"/>
+          <path d="M145 198V245M190 198V245M250 198V245M295 198V245"/>
+          <path d="M145 245V295M190 245V295M250 245V295M295 245V295"/>
+          <path d="M220 65V30M90 135L55 115M350 135L385 115"/>
+          <path d="M55 115L220 25L385 115" stroke-dasharray="5 5" opacity=".65"/>
+          <path d="M75 310H365M75 305V315M365 305V315"/>
+          <path d="M390 135V295M385 135H395M385 295H395"/>
+          <path d="M115 135L220 78L325 135" stroke-width="1" opacity=".5"/>
+        </g>
 
-      <g stroke="#2389ed" stroke-width="1.3">
+        <g fill="#9edcff" font-family="sans-serif" font-size="9" letter-spacing="1">
+          <text x="185" y="20">ELEVATION A</text>
+          <text x="177" y="337">BUILDING STRUCTURE</text>
+          <text x="20" y="205">01</text>
+          <text x="397" y="220">12M</text>
+        </g>
 
-        <rect x="65" y="20" width="270" height="275"/>
-        <rect x="95" y="50" width="210" height="215"/>
+        <g stroke="#68c7ff" stroke-width=".8" opacity=".55">
+          <path d="M20 40H75M20 45H55M365 40H420M385 45H420M20 325H75M365 325H420"/>
+        </g>
 
-        <path d="M95 50V265 M165 50V265 M235 50V265 M305 50V265"/>
-        <path d="M95 50H305 M95 120H305 M95 190H305 M95 265H305"/>
+      </svg>
 
-        <path d="M95 50L305 265 M305 50L95 265" opacity=".5"/>
+      <div class="drawing-caption">
+        <span>ENGINEERING CONCEPT</span>
+        <span>DWG — 001</span>
+      </div>
 
-        <rect x="108" y="63" width="43" height="43"/>
-        <rect x="178" y="63" width="43" height="43"/>
-        <rect x="248" y="63" width="43" height="43"/>
-
-        <rect x="108" y="133" width="43" height="43"/>
-        <rect x="178" y="133" width="43" height="43"/>
-        <rect x="248" y="133" width="43" height="43"/>
-
-        <rect x="108" y="203" width="43" height="43"/>
-        <rect x="178" y="203" width="43" height="43"/>
-        <rect x="248" y="203" width="43" height="43"/>
-
-        <path d="M65 10H335 M65 305H335"/>
-        <path d="M50 20V295 M350 20V295"/>
-
-        <path d="M85 280H315"/>
-        <path d="M85 280L80 275 M85 280L80 285"/>
-        <path d="M315 280L320 275 M315 280L320 285"/>
-
-      </g>
-
-      <g fill="#55b9ff" font-size="9">
-        <text x="177" y="322">BUILDING PLAN</text>
-        <text x="12" y="165">A-01</text>
-        <text x="175" y="16">STRUCTURAL DESIGN</text>
-      </g>
-
-    </svg>
-
-    <div class="blueprint-label">
-      ENGINEERING DRAWING / A-01
     </div>
-
   </div>
-
 </div>
 
-<!-- FEATURE STRIP -->
+<!-- SKILL STRIP -->
 
 <div class="strip">
   <div class="container strip-content">
     <span>AUTOCAD DRAFTING</span>
-    <span>◆</span>
-    <span>ARCHITECTURAL DESIGN</span>
-    <span>◆</span>
-    <span>3D VISUALIZATION</span>
-    <span>◆</span>
+    <b>◆</b>
+    <span>3D MODELLING</span>
+    <b>◆</b>
     <span>CONSTRUCTION TECHNOLOGY</span>
+    <b>◆</b>
+    <span>TECHNICAL DOCUMENTATION</span>
   </div>
 </div>
 
 <!-- ABOUT -->
 
 <section class="content-section" id="about">
-  <div class="container">
+<div class="container">
 
-    <div class="about-grid">
+  <div class="about-grid">
 
-      <div>
-        <div class="section-label">01 — ABOUT ME</div>
+    <div class="reveal">
+      <div class="section-label">01 — ABOUT ME</div>
 
-        <h2 class="section-title">
-          ENGINEERING<br>
-          <span>IS MY PASSION.</span>
-        </h2>
+      <h2 class="section-title">
+        BUILDING MY<br><span>ENGINEERING PATH.</span>
+      </h2>
 
-        <p class="about-text">
-          I am a Diploma in Civil Engineering student building
-          practical skills in technical drawing, 3D visualization
-          and construction-related documentation.
-          This website showcases my learning progress and
-          verified project work.
-        </p>
+      <p class="about-text">
+        I am a Diploma in Civil Engineering student building practical skills in technical drawing, 3D visualization and construction-related documentation. This website showcases my learning progress and verified project work.
+      </p>
+      <br>
 
-        <br>
+      <p class="about-text">
+        My goal is to continuously improve my technical knowledge and develop a professional career in Civil Engineering.
+      </p>
+      <br>
 
-        <p class="about-text">
-          My goal is to continuously improve my technical knowledge
-          and develop a professional career in Civil Engineering.
-        </p>
+      <p class="about-text">
+        Career interests: AutoCAD Drafting · Architectural Design · 3D Modelling · Structural Engineering · Construction Technology.
+      </p>
+    </div>
 
-        <br>
+    <div class="info-card reveal delay-2">
+      <h3>PROFILE INFORMATION</h3>
 
-        <p class="about-text">
-          Career Interests: AutoCAD Drafting · Architectural Design ·
-          3D Modelling · Structural Engineering · Construction Technology
-        </p>
-
+      <div class="info-row">
+        <span>Full Name</span>
+        <strong>Mehrab Hossain Mahib</strong>
       </div>
 
-      <div class="info-card">
+      <div class="info-row">
+        <span>Department</span>
+        <strong>Construction Technology (Civil Engineering)</strong>
+      </div>
 
-        <h3>PROFILE INFORMATION</h3>
+      <div class="info-row">
+        <span>Qualification</span>
+        <strong>Diploma Student</strong>
+      </div>
 
-        <div class="info-row">
-          <span>Full Name</span>
-          <strong>Mehrab Hossain Mahib</strong>
-        </div>
+      <div class="info-row">
+        <span>Semester</span>
+        <strong>6th Semester</strong>
+      </div>
 
-        <div class="info-row">
-          <span>Department</span>
-          <strong>Construction Technology (Civil Engineering)</strong>
-        </div>
+      <div class="info-row">
+        <span>Session</span>
+        <strong>2023–24</strong>
+      </div>
 
-        <div class="info-row">
-          <span>Qualification</span>
-          <strong>Diploma Student</strong>
-        </div>
-
-        <div class="info-row">
-          <span>Semester</span>
-          <strong>6th Semester</strong>
-        </div>
-
-        <div class="info-row">
-          <span>Session</span>
-          <strong>2023–24</strong>
-        </div>
-
-        <div class="info-row">
-          <span>Location</span>
-          <strong>Pabna, Bangladesh</strong>
-        </div>
-
+      <div class="info-row">
+        <span>Location</span>
+        <strong>Pabna, Bangladesh</strong>
       </div>
 
     </div>
+  </div>
 
-    <div class="buttons" style="margin-top:28px;">
+  <div class="buttons inline-actions reveal">
 
-      <a class="btn btn-primary"
-         href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
-         target="_blank"
-         rel="noopener">
-        VIEW MY CV ↗
-      </a>
+    <a class="btn btn-primary"
+       href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
+       target="_blank" rel="noopener">
+       VIEW MY CV ↗
+    </a>
 
-      <a class="btn btn-outline"
-         href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
-         target="_blank"
-         rel="noopener">
-        DOWNLOAD CV ↓
-      </a>
-
-    </div>
+    <a class="btn btn-outline"
+       href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
+       target="_blank" rel="noopener">
+       DOWNLOAD CV ↓
+    </a>
 
   </div>
+
+</div>
 </section>
 
 <!-- SKILLS -->
 
 <section class="content-section" id="skills">
-  <div class="container">
+<div class="container">
 
-    <div class="section-label">02 — CAPABILITIES</div>
+  <div class="section-label reveal">02 — CORE CAPABILITIES</div>
 
-    <h2 class="section-title">
-      TECHNICAL <span>SKILLS.</span>
-    </h2>
+  <h2 class="section-title reveal">
+    AREAS OF <span>DEVELOPMENT.</span>
+  </h2>
 
-    <p class="section-desc">
-      Practical areas of Civil Engineering that I am learning
-      and developing.
-    </p>
+  <p class="section-desc reveal">
+    Technical areas I am studying and developing as part of my Civil Engineering journey.
+  </p>
 
-    <div class="cards">
+  <div class="cards">
 
-      <div class="card">
-        <span class="card-number">01 / CAD</span>
-        <h3>CAD Drafting</h3>
-        <p>
-          Plans, elevations, sections, dimensions,
-          layers and plotting.
-        </p>
-      </div>
+    <article class="card reveal">
+      <span class="card-number">01 / CAD</span>
+      <h3>CAD Drafting</h3>
+      <p>Developing skills in plans, elevations, sections, dimensions, layers and drawing layouts.</p>
+      <span class="status">SKILL DEVELOPMENT</span>
+    </article>
 
-      <div class="card">
-        <span class="card-number">02 / 3D</span>
-        <h3>3D Modelling</h3>
-        <p>
-          Building massing, openings, materials
-          and presentation views.
-        </p>
-      </div>
+    <article class="card reveal delay-1">
+      <span class="card-number">02 / 3D</span>
+      <h3>3D Modelling</h3>
+      <p>Learning building massing, openings, materials and 3D presentation views.</p>
+      <span class="status">SKILL DEVELOPMENT</span>
+    </article>
 
-      <div class="card">
-        <span class="card-number">03 / BOQ</span>
-        <h3>Estimation &amp; BOQ</h3>
-        <p>
-          Quantity take-off, rate analysis
-          and BOQ documentation.
-        </p>
-      </div>
+    <article class="card reveal delay-2">
+      <span class="card-number">03 / BOQ</span>
+      <h3>Estimation &amp; BOQ</h3>
+      <p>Learning quantity take-off, rate analysis fundamentals and BOQ documentation.</p>
+      <span class="status">LEARNING</span>
+    </article>
 
-      <div class="card">
-        <span class="card-number">04 / SITE</span>
-        <h3>Construction</h3>
-        <p>
-          Materials, methods, drawings
-          and site documentation.
-        </p>
-      </div>
+    <article class="card reveal">
+      <span class="card-number">04 / SITE</span>
+      <h3>Construction Technology</h3>
+      <p>Studying construction materials, methods, technical drawings and site documentation.</p>
+      <span class="status">ACADEMIC KNOWLEDGE</span>
+    </article>
 
-    </div>
+    <article class="card reveal delay-1">
+      <span class="card-number">05 / STRUCTURE</span>
+      <h3>Structural Engineering</h3>
+      <p>Building foundational knowledge of structural systems and analysis concepts.</p>
+      <span class="status">LEARNING</span>
+    </article>
+
+    <article class="card reveal delay-2">
+      <span class="card-number">06 / DOCUMENTS</span>
+      <h3>Technical Documentation</h3>
+      <p>Developing organized technical notes, drawings and engineering documents.</p>
+      <span class="status">IN DEVELOPMENT</span>
+    </article>
 
   </div>
+</div>
 </section>
 
 <!-- SOFTWARE -->
 
 <section class="content-section" id="software">
-  <div class="container">
+<div class="container">
 
-    <div class="section-label">03 — DIGITAL TOOLS</div>
+  <div class="section-label reveal">03 — DIGITAL TOOLS</div>
 
-    <h2 class="section-title">
-      SOFTWARE <span>KNOWLEDGE.</span>
-    </h2>
+  <h2 class="section-title reveal">
+    SOFTWARE <span>KNOWLEDGE.</span>
+  </h2>
 
-    <p class="section-desc">
-      Software tools I am learning and exploring for
-      engineering and design work.
-    </p>
-
-    <div class="cards">
-
-      <div class="card">
-        <span class="card-number">01</span>
-        <h3>AutoCAD</h3>
-        <p class="meta">
-          Learning / update level · Add DWG and PDF samples.
-        </p>
-      </div>
-
-      <div class="card">
-        <span class="card-number">02</span>
-        <h3>SketchUp</h3>
-        <p class="meta">
-          Learning / update level · Add SKP and rendered views.
-        </p>
-      </div>
-
-      <div class="card">
-        <span class="card-number">03</span>
-        <h3>MS Excel</h3>
-        <p class="meta">
-          Learning / update level · Add quantity and BOQ workbook.
-        </p>
-      </div>
-    <div class="card">
-      <span class="card-number">04</span>
-      <h3>ETABS</h3>
-      <p class="meta">
-       Learning / Beginner Level · Structural Analysis &amp; Design.
+  <p class="section-desc reveal">
+    Software tools I am learning and exploring for engineering and design work. Skill levels will be updated as I gain experience.
   </p>
-</div>
 
-    </div>
+  <div class="cards">
+
+    <article class="card reveal">
+      <div class="software-icon">AC</div>
+      <span class="card-number">01 / DRAFTING</span>
+      <h3>AutoCAD</h3>
+      <p>2D drafting, drawing setup and technical documentation practice.</p>
+      <span class="status">LEARNING / DEVELOPING</span>
+    </article>
+
+    <article class="card reveal delay-1">
+      <div class="software-icon">SU</div>
+      <span class="card-number">02 / MODELLING</span>
+      <h3>SketchUp</h3>
+      <p>3D building modelling and visualization practice.</p>
+      <span class="status">LEARNING / DEVELOPING</span>
+    </article>
+
+    <article class="card reveal delay-2">
+      <div class="software-icon">XL</div>
+      <span class="card-number">03 / WORKSHEETS</span>
+      <h3>MS Excel</h3>
+      <p>Building spreadsheet skills for organized engineering data.</p>
+      <span class="status">LEARNING / DEVELOPING</span>
+    </article>
+
+    <article class="card reveal">
+      <div class="software-icon">ET</div>
+      <span class="card-number">04 / ANALYSIS</span>
+      <h3>ETABS</h3>
+      <p>Beginner-level exploration of structural analysis and design concepts.</p>
+      <span class="status">BEGINNER</span>
+    </article>
 
   </div>
+</div>
 </section>
 
 <!-- PROJECTS -->
 
 <section class="content-section" id="projects">
-  <div class="container">
+<div class="container">
 
-    <div class="section-label">04 — MY WORK</div>
+  <div class="section-label reveal">04 — WORK SHOWCASE</div>
 
-    <h2 class="section-title">
-      SELECTED <span>PROJECTS.</span>
-    </h2>
+  <h2 class="section-title reveal">
+    SELECTED <span>PROJECTS.</span>
+  </h2>
 
-    <p class="section-desc">
-      Only completed work will be published here.
-      Replace the placeholders with your own project images
-      and descriptions.
-    </p>
+  <p class="section-desc reveal">
+    This section is reserved for completed work. Add your own drawings, models and supporting details as each project is ready.
+  </p>
 
-    <div class="cards">
+  <div class="cards">
 
-      <div class="card">
-        <span class="card-number">PROJECT 01</span>
-        <h3>AutoCAD 2D Building Plan</h3>
-        <p>
-          Add drawing scale, units, software
-          and a short description.
-        </p>
-
-        <div class="project-placeholder">
-          Add your plan / elevation image
-        </div>
+    <article class="card reveal">
+      <span class="card-number">PROJECT 01</span>
+      <h3>AutoCAD 2D Building Plan</h3>
+      <p>Add drawing scale, units, software details and a short project description when ready.</p>
+      <div class="project-placeholder">
+        PROJECT DRAWING
+        <span>ADD YOUR PLAN / ELEVATION IMAGE</span>
       </div>
+    </article>
 
-      <div class="card">
-        <span class="card-number">PROJECT 02</span>
-        <h3>SketchUp 3D Building Model</h3>
-        <p>
-          Describe modelling details,
-          materials and views.
-        </p>
-
-        <div class="project-placeholder">
-          Add your 3D model images
-        </div>
+    <article class="card reveal delay-1">
+      <span class="card-number">PROJECT 02</span>
+      <h3>SketchUp 3D Building Model</h3>
+      <p>Show modelling details, materials, views and the purpose of the model.</p>
+      <div class="project-placeholder">
+        3D MODEL PREVIEW
+        <span>ADD YOUR MODEL IMAGES</span>
       </div>
+    </article>
 
-      <div class="card">
-        <span class="card-number">PROJECT 03</span>
-        <h3>Estimation &amp; BOQ</h3>
-        <p>
-          Explain quantity take-off
-          and assumptions used.
-        </p>
-
-        <div class="project-placeholder">
-          Add a BOQ screenshot
-        </div>
+    <article class="card reveal delay-2">
+      <span class="card-number">PROJECT 03</span>
+      <h3>Estimation &amp; BOQ</h3>
+      <p>When completed, explain the quantity take-off, assumptions and workbook.</p>
+      <div class="project-placeholder">
+        ESTIMATION SHEET
+        <span>ADD A BOQ SCREENSHOT</span>
       </div>
-
-    </div>
+    </article>
 
   </div>
+</div>
 </section>
 
 <!-- EDUCATION -->
 
 <section class="content-section" id="education">
-  <div class="container">
+<div class="container">
 
-    <div class="section-label">05 — EDUCATION</div>
+  <div class="section-label reveal">05 — EDUCATION</div>
 
-    <h2 class="section-title">
-      MY <span>EDUCATION.</span>
-    </h2>
+  <h2 class="section-title reveal">
+    ACADEMIC <span>BACKGROUND.</span>
+  </h2>
 
-    <div class="education-box">
-
-      <span class="card-number">DIPLOMA IN ENGINEERING</span>
-
-      <h3>Diploma in Civil Engineering</h3>
-
-      <p>Pabna Govt. Polytechnic Institute</p>
-      <p>Session: 2023–24</p>
-      <p>Status: Diploma in Civil Engineering Student | 6th Semester</p>
-
-    </div>
-
+  <div class="education-box reveal">
+    <span class="card-number">DIPLOMA IN ENGINEERING</span>
+    <h3>Diploma in Civil Engineering</h3>
+    <p>Pabna Govt. Polytechnic Institute</p>
+    <p>Session: 2023–24</p>
+    <p>Status: Diploma in Civil Engineering Student | 6th Semester</p>
   </div>
+
+</div>
 </section>
 
 <!-- CERTIFICATES -->
 
 <section class="content-section" id="certificates">
-  <div class="container">
+<div class="container">
 
-    <div class="section-label">06 — ACHIEVEMENTS</div>
+  <div class="section-label reveal">06 — ACHIEVEMENTS</div>
 
-    <h2 class="section-title">
-      CERTIFICATES &amp; <span>LEARNING.</span>
-    </h2>
+  <h2 class="section-title reveal">
+    CERTIFICATES &amp; <span>LEARNING.</span>
+  </h2>
 
-    <div class="certificate-box">
-      Add verified certificates, course completions
-      and relevant academic achievements.
-
-      <br><br>
-
-      [Certificate title] · [Issuing organization] · [Year]
-
-    </div>
-
+  <div class="certificate-box reveal">
+    Add verified certificates, course completions and relevant academic achievements here.
+    <br><br>
+    [Certificate title] · [Issuing organization] · [Year]
   </div>
+
+</div>
 </section>
 
 <!-- CV -->
 
 <section class="content-section" id="cv">
-  <div class="container">
+<div class="container">
 
-    <div class="section-label">07 — RESUME</div>
+  <div class="section-label reveal">07 — RESUME</div>
 
-    <h2 class="section-title">
-      MY <span>CURRICULUM VITAE.</span>
-    </h2>
+  <h2 class="section-title reveal">
+    MY <span>CURRICULUM VITAE.</span>
+  </h2>
 
-    <p class="section-desc">
-      Explore my CV or download a copy for your reference.
-    </p>
+  <p class="section-desc reveal">
+    Explore my CV online or download a copy for your reference.
+  </p>
 
-    <div class="cv-box">
+  <div class="cv-box reveal">
 
-      <div>
-        <h3>Mehrab Hossain Mahib</h3>
-
-        <p>
-          Civil Engineering Student · Professional CV
-        </p>
-      </div>
-
-      <div class="cv-buttons">
-
-        <a class="btn btn-outline"
-           href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
-           target="_blank"
-           rel="noopener">
-          VIEW CV ↗
-        </a>
-
-        <a class="btn btn-primary"
-           href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
-           target="_blank"
-           rel="noopener">
-          DOWNLOAD CV ↓
-        </a>
-
-      </div>
-
+    <div>
+      <h3>Mehrab Hossain Mahib</h3>
+      <p>Civil Engineering Student · Professional CV</p>
     </div>
 
+    <div class="cv-buttons">
+
+      <a class="btn btn-outline"
+         href="https://drive.google.com/file/d/1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN/view?usp=sharing"
+         target="_blank" rel="noopener">
+         VIEW CV ↗
+      </a>
+
+      <a class="btn btn-primary"
+         href="https://drive.google.com/uc?export=download&id=1bbZTsMusmRrIOTqYHftGwt7f3XBcOmDN"
+         target="_blank" rel="noopener">
+         DOWNLOAD CV ↓
+      </a>
+
+    </div>
   </div>
+
+</div>
 </section>
 
 <!-- CONTACT -->
 
 <section class="content-section" id="contact">
-  <div class="container">
+<div class="container">
 
-    <div class="section-label">08 — GET IN TOUCH</div>
+  <div class="section-label reveal">08 — GET IN TOUCH</div>
 
-    <h2 class="section-title">
-      LET'S <span>CONNECT.</span>
-    </h2>
+  <h2 class="section-title reveal">
+    LET'S <span>CONNECT.</span>
+  </h2>
 
-    <div class="contact-box">
+  <div class="contact-box reveal">
 
-      <p>
-        <strong>Email:</strong>
-        <a href="mailto:mehrabofficial116@gmail.com">
-          mehrabofficial116@gmail.com
-        </a>
-      </p>
+    <p>
+      <strong>Email:</strong>
+      <a href="mailto:mehrabofficial116@gmail.com">
+        mehrabofficial116@gmail.com
+      </a>
+    </p>
 
-      <p>
-        <strong>Phone:</strong> [Add phone number]
-      </p>
+    <p><strong>Phone:</strong> [Add phone number]</p>
 
-      <p>
-        <strong>Location:</strong> Pabna, Bangladesh
-      </p>
+    <p><strong>Location:</strong> Pabna, Bangladesh</p>
 
-      <p>
-        <strong>Links:</strong>
-        [LinkedIn] · [Behance] · [Google Drive]
-      </p>
-
-    </div>
+    <p><strong>Links:</strong> [LinkedIn] · [Behance] · [Google Drive]</p>
 
   </div>
+
+</div>
 </section>
 
 </main>
@@ -1171,8 +1332,7 @@ footer strong {
 <!-- FOOTER -->
 
 <footer>
-
-  <p>Thank You for Visiting!</p>
+  <p class="thanks">Thank You for Visiting!</p>
 
   <p>
     Thank you for taking the time to explore my portfolio.
@@ -1185,8 +1345,130 @@ footer strong {
     © 2026 <strong>Mehrab Hossain Mahib.</strong>
     All Rights Reserved.
   </p>
-
 </footer>
+
+<!-- JAVASCRIPT ANIMATIONS -->
+
+<script>
+
+// 1. Scroll reveal animation
+
+const revealItems = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+
+  const observer = new IntersectionObserver((entries, obs) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('visible');
+
+        obs.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -35px 0px'
+  });
+
+  revealItems.forEach(item => observer.observe(item));
+
+} else {
+
+  revealItems.forEach(item => item.classList.add('visible'));
+
+}
+
+
+// 2. Scroll progress indicator
+
+const progressBar = document.getElementById('scrollProgress');
+
+function updateProgress(){
+
+  const scrollTop = window.scrollY;
+
+  const scrollHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress =
+    scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+  progressBar.style.width = progress + '%';
+
+}
+
+window.addEventListener('scroll', updateProgress, {passive:true});
+
+
+// 3. Navbar scroll effect
+
+const header = document.getElementById('mainHeader');
+
+function updateHeader(){
+
+  if(window.scrollY > 40){
+
+    header.classList.add('scrolled');
+
+  }else{
+
+    header.classList.remove('scrolled');
+
+  }
+
+}
+
+window.addEventListener('scroll', updateHeader, {passive:true});
+
+
+// 4. Active navigation link
+
+const sections = document.querySelectorAll(
+  'main section[id], .hero-wrap[id]'
+);
+
+const navLinks = document.querySelectorAll(
+  '.nav-links a:not(.nav-cta)'
+);
+
+if ('IntersectionObserver' in window){
+
+  const sectionObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if(entry.isIntersecting){
+
+        navLinks.forEach(link => {
+
+          link.classList.toggle(
+            'active',
+            link.getAttribute('href') === '#' + entry.target.id
+          );
+
+        });
+
+      }
+
+    });
+
+  }, {
+    rootMargin:'-25% 0px -60% 0px'
+  });
+
+  sections.forEach(section => {
+    sectionObserver.observe(section);
+  });
+
+}
+
+</script>
 
 </body>
 </html>
