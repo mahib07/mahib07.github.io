@@ -19,7 +19,7 @@
   --blue:#2585df;
   --cyan:#68c7ff;
   --white:#f4f8fc;
-  --muted:#a9bbce;
+  --muted:#b9c9d9;
   --line:rgba(158,199,232,.17);
 }
 
@@ -39,7 +39,7 @@ body{
   font-family:'DM Sans',sans-serif;
   background:var(--navy);
   color:var(--white);
-  line-height:1.7;
+  line-height:1.75;
   overflow-x:hidden;
 }
 
@@ -192,105 +192,60 @@ header.scrolled{
   border-radius:4px;
 }
 
-/* ==========================================
-   HERO - CONNECTED ARCHITECTURAL BACKGROUND
-========================================== */
+/* HERO BACKGROUND */
 
 .hero-wrap{
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  background-color:#07182d;
 
-  /* One continuous building photograph */
-
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(7,24,45,.96) 0%,
-      rgba(7,24,45,.91) 26%,
-      rgba(7,24,45,.78) 43%,
-      rgba(7,24,45,.48) 60%,
-      rgba(7,24,45,.12) 100%
+  background:
+    linear-gradient(90deg,
+      rgba(7,24,45,.99) 0%,
+      rgba(7,24,45,.96) 24%,
+      rgba(7,24,45,.88) 39%,
+      rgba(7,24,45,.57) 57%,
+      rgba(7,24,45,.17) 100%
     ),
-    linear-gradient(
-      0deg,
-      rgba(7,24,45,.50),
-      transparent 42%
+    linear-gradient(0deg,
+      rgba(7,24,45,.62),
+      transparent 48%
     ),
     url("building-bg.jpg");
 
-  background-size:cover,cover,cover;
-  background-position:center,center,center;
+  /* Building image: fit the full width instead of zooming into it */
+  background-size:cover,cover,100% 100%;
+  background-position:center,center,center center;
   background-repeat:no-repeat;
 }
 
-/* ARCHITECTURAL BLUEPRINT OVERLAY
-   No text, no numbers, no labels */
+/* LEFT SIDE ARCHITECTURAL BLUEPRINT */
 
 .hero-wrap::before{
   content:"";
   position:absolute;
-  inset:0;
   z-index:0;
   pointer-events:none;
 
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 650' fill='none' stroke='%237fcaff' stroke-width='1.1'%3E%3Cg opacity='.75'%3E%3C!-- FLOOR PLAN LEFT --%3E%3Cpath d='M35 95H295V130H345V345H270V405H35Z'/%3E%3Cpath d='M52 112H275V148H326V326H253V388H52Z'/%3E%3Cpath d='M52 215H145V112 M145 112V215H275 M145 215V388 M253 215H326 M145 270H253 M52 300H145'/%3E%3Cpath d='M85 112V170H145 M275 148V215 M253 270V326'/%3E%3Cpath d='M75 170A35 35 0 0 1 110 205 M180 215A35 35 0 0 1 215 250 M145 300A35 35 0 0 1 180 335' stroke-dasharray='3 4'/%3E%3Cpath d='M35 95V65 M295 95V65 M35 405V440 M345 345V440 M15 95H35 M345 345H380' stroke-dasharray='4 5'/%3E%3C!-- WALLS AND OPENINGS --%3E%3Cpath d='M65 150H125 M65 155H125 M170 150H245 M170 155H245 M65 245H125 M65 250H125 M185 350H240 M185 355H240'/%3E%3Cpath d='M125 150V175 M125 250V275 M245 150V175 M245 250V275'/%3E%3C!-- HOUSE ELEVATION CENTER --%3E%3Cpath d='M425 225L565 130L705 225V400H425Z'/%3E%3Cpath d='M410 225L565 112L720 225'/%3E%3Cpath d='M445 225V385 M685 225V385 M565 130V400'/%3E%3Cpath d='M445 260H685 M445 330H685 M445 385H685'/%3E%3Cpath d='M480 260V325H525V260 M605 260V325H650V260'/%3E%3Cpath d='M480 260H525 M605 260H650'/%3E%3Cpath d='M535 225V190H595V225 M535 190L565 165L595 190'/%3E%3Cpath d='M425 225H705 M435 235H695'/%3E%3C!-- ROOF STRUCTURE --%3E%3Cpath d='M425 225L565 130L705 225 M465 198L565 225L665 198 M465 198V225 M665 198V225'/%3E%3Cpath d='M565 130L565 225'/%3E%3C!-- COLUMN DETAIL LOWER LEFT --%3E%3Cpath d='M95 470H155V575H95Z M80 575H170V590H80Z M105 470V440H145V470 M95 490H155 M95 555H155'/%3E%3Cpath d='M110 480V565 M125 480V565 M140 480V565'/%3E%3Cpath d='M95 575L80 590 M155 575L170 590'/%3E%3C!-- FOUNDATION DETAIL LOWER RIGHT --%3E%3Cpath d='M720 460H775V570H720Z M695 570H800V588H695Z M735 460V430H760V460'/%3E%3Cpath d='M720 485H775 M720 550H775 M735 470V560 M760 470V560'/%3E%3Cpath d='M710 588V605 M785 588V605 M695 605H800' stroke-dasharray='4 4'/%3E%3C!-- DIMENSION AND CONSTRUCTION GUIDES --%3E%3Cpath d='M35 55H345 M35 48V62 M345 48V62 M405 95H720 M405 88V102 M720 88V102 M35 95V405 M28 95H42 M28 405H42' stroke-dasharray='3 5'/%3E%3Cpath d='M390 225H735 M390 215V235 M735 215V235 M565 100V420 M555 100H575 M555 420H575' stroke-dasharray='3 5'/%3E%3C!-- SECONDARY TECHNICAL LINES --%3E%3Cpath d='M15 30H740 M15 620H820 M15 30V620 M820 30V620' stroke-dasharray='2 8' opacity='.5'/%3E%3Cpath d='M360 50L410 100 M730 400L790 450 M345 405L390 455' stroke-dasharray='3 5'/%3E%3C/g%3E%3C/svg%3E");
+  left:0;
+  top:0;
+  width:35%;
+  height:100%;
 
-  background-repeat:no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 650' fill='none' stroke='%2368c7ff' stroke-width='1.15'%3E%3Cg opacity='.85'%3E%3Cpath d='M40 100H300V360H40Z M70 130H270V330H70Z M70 230H270 M160 130V330 M210 130V230 M70 280H160'/%3E%3Cpath d='M90 130V80H250V130 M110 80V65H230V80 M40 360H300 M50 370H290'/%3E%3Cpath d='M330 170L425 110L480 145V345H330Z M330 170H425V345 M425 110V345 M330 260H480 M365 170V345'/%3E%3Cpath d='M30 410H130V570H30Z M50 430H110V550H50Z M30 570L15 585H145L130 570 M65 410V385H95V410'/%3E%3Cpath d='M160 440H290V590H160Z M180 460H270V570H180Z M160 510H290'/%3E%3Cpath d='M15 100H40 M300 100H325 M40 360V390 M300 360V390 M330 170H305 M480 145H495' stroke-dasharray='5 6'/%3E%3Cpath d='M40 90H300 M30 80V370 M310 80V370 M20 380H320' stroke-dasharray='2 5' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+
+  background-size:contain;
   background-position:left center;
-  background-size:min(900px,75%) 100%;
+  background-repeat:no-repeat;
 
-  opacity:.40;
+  opacity:.24;
+  filter:drop-shadow(0 0 8px rgba(104,199,255,.12));
 
-  -webkit-mask-image:linear-gradient(
-    90deg,
-    black 0%,
-    black 38%,
-    rgba(0,0,0,.8) 52%,
-    transparent 78%
-  );
-
-  mask-image:linear-gradient(
-    90deg,
-    black 0%,
-    black 38%,
-    rgba(0,0,0,.8) 52%,
-    transparent 78%
-  );
+  mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%);
 }
 
-/* SUBTLE BLUEPRINT GRID */
-
-.hero-wrap::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-
-  background-image:
-    linear-gradient(rgba(104,199,255,.055) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(104,199,255,.055) 1px,transparent 1px);
-
-  background-size:40px 40px;
-
-  opacity:.28;
-
-  -webkit-mask-image:linear-gradient(
-    90deg,
-    black 0%,
-    black 35%,
-    transparent 68%
-  );
-
-  mask-image:linear-gradient(
-    90deg,
-    black 0%,
-    black 35%,
-    transparent 68%
-  );
-}
+/* HERO */
 
 .hero{
   position:relative;
@@ -312,12 +267,11 @@ header.scrolled{
   z-index:2;
 }
 
-/* REMOVE OLD WIREFRAME */
+/* REMOVE OLD GRID AND 3D WIREFRAME */
 
 .hero-content::before,
 .hero-content::after{
-  content:none!important;
-  display:none!important;
+  content:none;
 }
 
 .eyebrow{
@@ -326,13 +280,12 @@ header.scrolled{
   gap:9px;
   padding:7px 13px;
   border:1px solid rgba(104,199,255,.28);
-  background:rgba(37,133,223,.16);
+  background:rgba(37,133,223,.10);
   color:var(--cyan);
-  font-size:10px;
+  font-size:11px;
   letter-spacing:1.8px;
   text-transform:uppercase;
   margin-bottom:24px;
-  backdrop-filter:blur(5px);
 }
 
 .eyebrow:before{
@@ -350,7 +303,6 @@ header.scrolled{
   font:700 clamp(42px,5.4vw,70px)/1.04 'Space Grotesk';
   letter-spacing:-2.8px;
   overflow-wrap:break-word;
-  text-shadow:0 3px 20px rgba(0,0,0,.18);
 }
 
 .hero h1 span{color:var(--cyan)}
@@ -368,8 +320,9 @@ header.scrolled{
 .hero-description{
   width:100%;
   max-width:520px;
-  color:#b9cadd;
-  font-size:14px;
+  color:#c1d0df;
+  font-size:15px;
+  line-height:1.85;
   margin:20px 0 27px;
   overflow-wrap:break-word;
 }
@@ -387,7 +340,7 @@ header.scrolled{
   gap:9px;
   padding:12px 19px;
   border-radius:4px;
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
   letter-spacing:.3px;
   transition:.25s;
@@ -411,7 +364,6 @@ header.scrolled{
 .btn-outline{
   border:1px solid rgba(190,215,237,.55);
   color:#eef6ff;
-  background:rgba(7,24,45,.2);
 }
 
 .btn-outline:hover{
@@ -419,13 +371,36 @@ header.scrolled{
   color:var(--cyan);
 }
 
+/* INSTITUTE NAME */
+
 .hero-meta{
   margin-top:27px;
-  color:#b7c9dc;
-  font-size:11px;
+  color:#d0dceb;
+  font-size:16px;
+  line-height:1.7;
 }
 
 .hero-meta span{color:var(--cyan)}
+
+/* CONCEPT IMAGE LABEL */
+
+.concept-label{
+  position:absolute;
+  z-index:3;
+  right:22px;
+  bottom:16px;
+
+  padding:6px 12px;
+  border:1px solid rgba(190,215,237,.25);
+  border-radius:4px;
+
+  background:rgba(4,16,32,.65);
+  backdrop-filter:blur(8px);
+
+  color:#e0eaf5;
+  font-size:11px;
+  letter-spacing:.4px;
+}
 
 /* STRIP */
 
@@ -442,8 +417,8 @@ header.scrolled{
   align-items:center;
   flex-wrap:wrap;
   gap:15px;
-  color:#b5c9dc;
-  font:600 10px 'Space Grotesk';
+  color:#c1d0df;
+  font:600 11px 'Space Grotesk';
   letter-spacing:1.5px;
 }
 
@@ -461,7 +436,7 @@ section.content-section{
 }
 
 .section-label{
-  font:600 10px 'Space Grotesk';
+  font:600 11px 'Space Grotesk';
   letter-spacing:2.8px;
   color:var(--cyan);
   margin-bottom:13px;
@@ -478,7 +453,8 @@ section.content-section{
 .section-desc{
   max-width:700px;
   color:var(--muted);
-  font-size:13px;
+  font-size:15px;
+  line-height:1.8;
 }
 
 /* ABOUT */
@@ -491,7 +467,8 @@ section.content-section{
 }
 
 .about-text{
-  font-size:13px;
+  font-size:15px;
+  line-height:1.85;
   color:var(--muted);
   max-width:680px;
 }
@@ -505,7 +482,7 @@ section.content-section{
 .info-card{padding:27px}
 
 .info-card h3{
-  font:600 13px 'Space Grotesk';
+  font:600 14px 'Space Grotesk';
   color:var(--cyan);
   letter-spacing:1.3px;
   margin-bottom:13px;
@@ -517,7 +494,7 @@ section.content-section{
   gap:15px;
   padding:11px 0;
   border-bottom:1px solid var(--line);
-  font-size:11px;
+  font-size:13px;
 }
 
 .info-row:last-child{border:0}
@@ -569,18 +546,19 @@ section.content-section{
 .card:hover:before{width:100%}
 
 .card-number{
-  font:600 10px 'Space Grotesk';
+  font:600 11px 'Space Grotesk';
   letter-spacing:1.8px;
   color:var(--cyan);
 }
 
 .card h3{
-  font:600 16px 'Space Grotesk';
+  font:600 17px 'Space Grotesk';
   margin:13px 0 8px;
 }
 
 .card p{
-  font-size:12px;
+  font-size:14px;
+  line-height:1.8;
   color:var(--muted);
 }
 
@@ -591,7 +569,7 @@ section.content-section{
   border:1px solid rgba(104,199,255,.25);
   color:#9edcff;
   background:rgba(37,133,223,.08);
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.7px;
   border-radius:3px;
 }
@@ -623,14 +601,14 @@ section.content-section{
   background-size:18px 18px;
   border:1px dashed rgba(104,199,255,.35);
   border-radius:4px;
-  color:#a9c5dc;
-  font-size:11px;
+  color:#b9cddd;
+  font-size:13px;
 }
 
 .project-placeholder span{
   display:block;
   color:var(--cyan);
-  font:10px 'Space Grotesk';
+  font:11px 'Space Grotesk';
   letter-spacing:1px;
   margin-top:5px;
 }
@@ -653,7 +631,8 @@ section.content-section{
 }
 
 .education-box p{
-  font-size:12px;
+  font-size:14px;
+  line-height:1.8;
   color:var(--muted);
 }
 
@@ -661,7 +640,8 @@ section.content-section{
   padding:26px;
   margin-top:25px;
   color:var(--muted);
-  font-size:13px;
+  font-size:15px;
+  line-height:1.8;
 }
 
 /* CV */
@@ -695,7 +675,7 @@ section.content-section{
 }
 
 .cv-box p{
-  font-size:12px;
+  font-size:14px;
   color:var(--muted);
   margin-top:6px;
 }
@@ -716,7 +696,8 @@ section.content-section{
 }
 
 .contact-box p{
-  font-size:13px;
+  font-size:15px;
+  line-height:1.9;
   color:var(--muted);
   margin:9px 0;
   overflow-wrap:anywhere;
@@ -731,13 +712,14 @@ footer{
   padding:35px 20px;
   text-align:center;
   color:var(--muted);
-  font-size:11px;
+  font-size:13px;
+  line-height:1.8;
 }
 
 footer strong{color:var(--cyan)}
 
 footer .thanks{
-  font:600 16px 'Space Grotesk';
+  font:600 17px 'Space Grotesk';
   color:#eaf5ff;
   margin-bottom:7px;
 }
@@ -813,12 +795,13 @@ footer .thanks{
   }
 
   .hero-wrap{
-    background-position:center,center,center;
+    background-size:cover,cover,100% 100%;
+    background-position:center,center,center center;
   }
 
   .hero-wrap::before{
-    background-size:75% 100%;
-    opacity:.32;
+    width:32%;
+    opacity:.19;
   }
 }
 
@@ -893,51 +876,30 @@ footer .thanks{
     bottom:0;
   }
 
-  /* MOBILE HERO */
+  /* MOBILE HERO BACKGROUND */
 
   .hero-wrap{
-    background-image:
-      linear-gradient(
-        90deg,
-        rgba(7,24,45,.96) 0%,
-        rgba(7,24,45,.88) 52%,
-        rgba(7,24,45,.69) 100%
+    background:
+      linear-gradient(90deg,
+        rgba(7,24,45,.97) 0%,
+        rgba(7,24,45,.91) 48%,
+        rgba(7,24,45,.76) 100%
       ),
-      linear-gradient(
-        0deg,
-        rgba(7,24,45,.85),
+      linear-gradient(0deg,
+        rgba(7,24,45,.88),
         transparent
       ),
       url("building-bg.jpg");
 
-    background-size:cover,cover,cover;
-    background-position:center,center,65% center;
+    background-size:cover,cover,auto 100%;
+    background-position:center,center,70% center;
     background-repeat:no-repeat;
   }
 
   .hero-wrap::before{
-    background-size:110% 100%;
+    width:35%;
+    opacity:.12;
     background-position:left center;
-    opacity:.24;
-
-    -webkit-mask-image:linear-gradient(
-      90deg,
-      black,
-      rgba(0,0,0,.65) 65%,
-      transparent
-    );
-
-    mask-image:linear-gradient(
-      90deg,
-      black,
-      rgba(0,0,0,.65) 65%,
-      transparent
-    );
-  }
-
-  .hero-wrap::after{
-    background-size:28px 28px;
-    opacity:.17;
   }
 
   .hero{
@@ -968,8 +930,20 @@ footer .thanks{
   }
 
   .hero-description{
-    font-size:13px;
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  .hero-meta{
+    font-size:15px;
     line-height:1.8;
+  }
+
+  .concept-label{
+    right:10px;
+    bottom:10px;
+    font-size:10px;
+    padding:5px 9px;
   }
 
   .buttons{
@@ -978,12 +952,7 @@ footer .thanks{
 
   .btn{
     padding:12px 15px;
-    font-size:10px;
-  }
-
-  .hero-meta{
-    font-size:10px;
-    line-height:1.8;
+    font-size:11px;
   }
 
   /* STRIP */
@@ -1012,7 +981,12 @@ footer .thanks{
   }
 
   .section-desc{
-    font-size:12px;
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  .section-label{
+    font-size:10px;
   }
 
   /* ABOUT */
@@ -1023,8 +997,8 @@ footer .thanks{
   }
 
   .about-text{
-    font-size:12px;
-    line-height:1.8;
+    font-size:14px;
+    line-height:1.85;
   }
 
   .info-card{
@@ -1032,7 +1006,7 @@ footer .thanks{
   }
 
   .info-row{
-    font-size:10px;
+    font-size:12px;
     gap:10px;
   }
 
@@ -1060,6 +1034,14 @@ footer .thanks{
     padding:23px;
   }
 
+  .card p{
+    font-size:14px;
+  }
+
+  .card h3{
+    font-size:17px;
+  }
+
   /* EDUCATION */
 
   .education-box{
@@ -1068,6 +1050,10 @@ footer .thanks{
 
   .education-box h3{
     font-size:18px;
+  }
+
+  .education-box p{
+    font-size:14px;
   }
 
   /* CV */
@@ -1100,18 +1086,18 @@ footer .thanks{
   }
 
   .contact-box p{
-    font-size:12px;
+    font-size:14px;
   }
 
   /* FOOTER */
 
   footer{
     padding:30px 18px;
-    font-size:10px;
+    font-size:12px;
   }
 
   footer .thanks{
-    font-size:15px;
+    font-size:16px;
   }
 }
 
@@ -1141,12 +1127,12 @@ footer .thanks{
   }
 
   .hero-description{
-    font-size:12px;
+    font-size:13px;
   }
 
   .btn{
     padding:11px 12px;
-    font-size:9px;
+    font-size:10px;
   }
 
   .info-card{
@@ -1154,11 +1140,15 @@ footer .thanks{
   }
 
   .info-row{
-    font-size:9px;
+    font-size:11px;
   }
 
   .cv-box{
     padding:20px;
+  }
+
+  .hero-meta{
+    font-size:14px;
   }
 }
 
@@ -1257,6 +1247,9 @@ footer .thanks{
     </div>
 
   </div>
+
+  <span class="concept-label">Concept image</span>
+
 </div>
 
 <!-- SKILL STRIP -->
