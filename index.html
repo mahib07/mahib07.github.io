@@ -192,32 +192,110 @@ header.scrolled{
   border-radius:4px;
 }
 
-/* HERO BACKGROUND */
+/* ==========================================
+   HERO - CONNECTED ARCHITECTURAL BACKGROUND
+========================================== */
 
 .hero-wrap{
   position:relative;
   isolation:isolate;
   overflow:hidden;
+  background-color:#07182d;
 
-  background:
-    linear-gradient(90deg,
-      rgba(7,24,45,1) 0%,
-      rgba(7,24,45,.97) 30%,
-      rgba(7,24,45,.78) 52%,
-      rgba(7,24,45,.28) 100%
+  /* One continuous building photograph */
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,24,45,.96) 0%,
+      rgba(7,24,45,.91) 26%,
+      rgba(7,24,45,.78) 43%,
+      rgba(7,24,45,.48) 60%,
+      rgba(7,24,45,.12) 100%
     ),
-    linear-gradient(0deg,
-      rgba(7,24,45,.65),
-      transparent 48%
+    linear-gradient(
+      0deg,
+      rgba(7,24,45,.50),
+      transparent 42%
     ),
     url("building-bg.jpg");
 
-  background-size:cover,cover,auto 100%;
-  background-position:center,center,right center;
+  background-size:cover,cover,cover;
+  background-position:center,center,center;
   background-repeat:no-repeat;
 }
 
+/* ARCHITECTURAL BLUEPRINT OVERLAY
+   No text, no numbers, no labels */
+
+.hero-wrap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 650' fill='none' stroke='%237fcaff' stroke-width='1.1'%3E%3Cg opacity='.75'%3E%3C!-- FLOOR PLAN LEFT --%3E%3Cpath d='M35 95H295V130H345V345H270V405H35Z'/%3E%3Cpath d='M52 112H275V148H326V326H253V388H52Z'/%3E%3Cpath d='M52 215H145V112 M145 112V215H275 M145 215V388 M253 215H326 M145 270H253 M52 300H145'/%3E%3Cpath d='M85 112V170H145 M275 148V215 M253 270V326'/%3E%3Cpath d='M75 170A35 35 0 0 1 110 205 M180 215A35 35 0 0 1 215 250 M145 300A35 35 0 0 1 180 335' stroke-dasharray='3 4'/%3E%3Cpath d='M35 95V65 M295 95V65 M35 405V440 M345 345V440 M15 95H35 M345 345H380' stroke-dasharray='4 5'/%3E%3C!-- WALLS AND OPENINGS --%3E%3Cpath d='M65 150H125 M65 155H125 M170 150H245 M170 155H245 M65 245H125 M65 250H125 M185 350H240 M185 355H240'/%3E%3Cpath d='M125 150V175 M125 250V275 M245 150V175 M245 250V275'/%3E%3C!-- HOUSE ELEVATION CENTER --%3E%3Cpath d='M425 225L565 130L705 225V400H425Z'/%3E%3Cpath d='M410 225L565 112L720 225'/%3E%3Cpath d='M445 225V385 M685 225V385 M565 130V400'/%3E%3Cpath d='M445 260H685 M445 330H685 M445 385H685'/%3E%3Cpath d='M480 260V325H525V260 M605 260V325H650V260'/%3E%3Cpath d='M480 260H525 M605 260H650'/%3E%3Cpath d='M535 225V190H595V225 M535 190L565 165L595 190'/%3E%3Cpath d='M425 225H705 M435 235H695'/%3E%3C!-- ROOF STRUCTURE --%3E%3Cpath d='M425 225L565 130L705 225 M465 198L565 225L665 198 M465 198V225 M665 198V225'/%3E%3Cpath d='M565 130L565 225'/%3E%3C!-- COLUMN DETAIL LOWER LEFT --%3E%3Cpath d='M95 470H155V575H95Z M80 575H170V590H80Z M105 470V440H145V470 M95 490H155 M95 555H155'/%3E%3Cpath d='M110 480V565 M125 480V565 M140 480V565'/%3E%3Cpath d='M95 575L80 590 M155 575L170 590'/%3E%3C!-- FOUNDATION DETAIL LOWER RIGHT --%3E%3Cpath d='M720 460H775V570H720Z M695 570H800V588H695Z M735 460V430H760V460'/%3E%3Cpath d='M720 485H775 M720 550H775 M735 470V560 M760 470V560'/%3E%3Cpath d='M710 588V605 M785 588V605 M695 605H800' stroke-dasharray='4 4'/%3E%3C!-- DIMENSION AND CONSTRUCTION GUIDES --%3E%3Cpath d='M35 55H345 M35 48V62 M345 48V62 M405 95H720 M405 88V102 M720 88V102 M35 95V405 M28 95H42 M28 405H42' stroke-dasharray='3 5'/%3E%3Cpath d='M390 225H735 M390 215V235 M735 215V235 M565 100V420 M555 100H575 M555 420H575' stroke-dasharray='3 5'/%3E%3C!-- SECONDARY TECHNICAL LINES --%3E%3Cpath d='M15 30H740 M15 620H820 M15 30V620 M820 30V620' stroke-dasharray='2 8' opacity='.5'/%3E%3Cpath d='M360 50L410 100 M730 400L790 450 M345 405L390 455' stroke-dasharray='3 5'/%3E%3C/g%3E%3C/svg%3E");
+
+  background-repeat:no-repeat;
+  background-position:left center;
+  background-size:min(900px,75%) 100%;
+
+  opacity:.40;
+
+  -webkit-mask-image:linear-gradient(
+    90deg,
+    black 0%,
+    black 38%,
+    rgba(0,0,0,.8) 52%,
+    transparent 78%
+  );
+
+  mask-image:linear-gradient(
+    90deg,
+    black 0%,
+    black 38%,
+    rgba(0,0,0,.8) 52%,
+    transparent 78%
+  );
+}
+
+/* SUBTLE BLUEPRINT GRID */
+
+.hero-wrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+
+  background-image:
+    linear-gradient(rgba(104,199,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(104,199,255,.055) 1px,transparent 1px);
+
+  background-size:40px 40px;
+
+  opacity:.28;
+
+  -webkit-mask-image:linear-gradient(
+    90deg,
+    black 0%,
+    black 35%,
+    transparent 68%
+  );
+
+  mask-image:linear-gradient(
+    90deg,
+    black 0%,
+    black 35%,
+    transparent 68%
+  );
+}
+
 .hero{
+  position:relative;
+  z-index:1;
+
   min-height:650px;
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -230,91 +308,16 @@ header.scrolled{
   width:100%;
   max-width:650px;
   min-width:0;
-
-  /* NEW: ENGINEERING DESIGN LAYER */
-
   position:relative;
-  isolation:isolate;
-  z-index:0;
+  z-index:2;
 }
 
-/* 3D ENGINEERING GRID */
+/* REMOVE OLD WIREFRAME */
 
-.hero-content::before{
-  content:"";
-  position:absolute;
-
-  z-index:-1;
-  pointer-events:none;
-
-  top:-65px;
-  left:-65px;
-  right:-65px;
-  bottom:-55px;
-
-  background:
-    radial-gradient(
-      ellipse at 42% 45%,
-      rgba(37,133,223,.16),
-      transparent 68%
-    ),
-    linear-gradient(
-      rgba(104,199,255,.075) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(104,199,255,.075) 1px,
-      transparent 1px
-    );
-
-  background-size:
-    100% 100%,
-    34px 34px,
-    34px 34px;
-
-  opacity:.65;
-
-  mask-image:linear-gradient(
-    90deg,
-    rgba(0,0,0,.95),
-    rgba(0,0,0,.65) 65%,
-    transparent 100%
-  );
-
-  -webkit-mask-image:linear-gradient(
-    90deg,
-    rgba(0,0,0,.95),
-    rgba(0,0,0,.65) 65%,
-    transparent 100%
-  );
-}
-
-/* 3D BUILDING WIREFRAME */
-
+.hero-content::before,
 .hero-content::after{
-  content:"";
-  position:absolute;
-
-  z-index:-1;
-  pointer-events:none;
-
-  width:340px;
-  height:370px;
-
-  left:40%;
-  top:50%;
-  transform:translateY(-50%);
-
-  opacity:.23;
-
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 370' fill='none' stroke='%2368c7ff' stroke-width='1.1'%3E%3Cpath d='M65 105 L178 40 L290 105 L290 290 L178 350 L65 290 Z'/%3E%3Cpath d='M65 105 L178 170 L290 105'/%3E%3Cpath d='M178 40 L178 170 L178 350'/%3E%3Cpath d='M65 105 L65 290 L178 350'/%3E%3Cpath d='M290 105 L290 290 L178 350'/%3E%3Cpath d='M65 150 L178 215 L290 150'/%3E%3Cpath d='M65 198 L178 263 L290 198'/%3E%3Cpath d='M65 244 L178 310 L290 244'/%3E%3Cpath d='M105 82 L105 313 M140 62 L140 330 M216 62 L216 330 M253 83 L253 313'/%3E%3Cpath d='M90 120 L90 274 M125 140 L125 294 M230 140 L230 294 M265 120 L265 274'/%3E%3Cpath d='M105 82 L216 147 M140 62 L253 128 M105 313 L216 248 M140 330 L253 266'/%3E%3Cpath d='M178 40 L178 15 M290 105 L317 90 M290 290 L317 305 M65 290 L35 305' stroke-dasharray='4 5'/%3E%3C/svg%3E");
-
-  background-repeat:no-repeat;
-  background-position:center;
-  background-size:contain;
-
-  filter:drop-shadow(0 0 9px rgba(104,199,255,.16));
+  content:none!important;
+  display:none!important;
 }
 
 .eyebrow{
@@ -323,12 +326,13 @@ header.scrolled{
   gap:9px;
   padding:7px 13px;
   border:1px solid rgba(104,199,255,.28);
-  background:rgba(37,133,223,.10);
+  background:rgba(37,133,223,.16);
   color:var(--cyan);
   font-size:10px;
   letter-spacing:1.8px;
   text-transform:uppercase;
   margin-bottom:24px;
+  backdrop-filter:blur(5px);
 }
 
 .eyebrow:before{
@@ -346,6 +350,7 @@ header.scrolled{
   font:700 clamp(42px,5.4vw,70px)/1.04 'Space Grotesk';
   letter-spacing:-2.8px;
   overflow-wrap:break-word;
+  text-shadow:0 3px 20px rgba(0,0,0,.18);
 }
 
 .hero h1 span{color:var(--cyan)}
@@ -363,7 +368,7 @@ header.scrolled{
 .hero-description{
   width:100%;
   max-width:520px;
-  color:var(--muted);
+  color:#b9cadd;
   font-size:14px;
   margin:20px 0 27px;
   overflow-wrap:break-word;
@@ -406,6 +411,7 @@ header.scrolled{
 .btn-outline{
   border:1px solid rgba(190,215,237,.55);
   color:#eef6ff;
+  background:rgba(7,24,45,.2);
 }
 
 .btn-outline:hover{
@@ -807,15 +813,12 @@ footer .thanks{
   }
 
   .hero-wrap{
-    background-size:cover,cover,auto 100%;
-    background-position:center,center,right center;
+    background-position:center,center,center;
   }
 
-  .hero-content::after{
-    width:300px;
-    height:340px;
-    left:37%;
-    opacity:.18;
+  .hero-wrap::before{
+    background-size:75% 100%;
+    opacity:.32;
   }
 }
 
@@ -890,24 +893,51 @@ footer .thanks{
     bottom:0;
   }
 
-  /* MOBILE HERO BACKGROUND */
+  /* MOBILE HERO */
 
   .hero-wrap{
-    background:
-      linear-gradient(90deg,
-        rgba(7,24,45,.98) 0%,
-        rgba(7,24,45,.91) 42%,
-        rgba(7,24,45,.72) 100%
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(7,24,45,.96) 0%,
+        rgba(7,24,45,.88) 52%,
+        rgba(7,24,45,.69) 100%
       ),
-      linear-gradient(0deg,
+      linear-gradient(
+        0deg,
         rgba(7,24,45,.85),
         transparent
       ),
       url("building-bg.jpg");
 
-    background-size:cover,cover,auto 100%;
-    background-position:center,center,right center;
+    background-size:cover,cover,cover;
+    background-position:center,center,65% center;
     background-repeat:no-repeat;
+  }
+
+  .hero-wrap::before{
+    background-size:110% 100%;
+    background-position:left center;
+    opacity:.24;
+
+    -webkit-mask-image:linear-gradient(
+      90deg,
+      black,
+      rgba(0,0,0,.65) 65%,
+      transparent
+    );
+
+    mask-image:linear-gradient(
+      90deg,
+      black,
+      rgba(0,0,0,.65) 65%,
+      transparent
+    );
+  }
+
+  .hero-wrap::after{
+    background-size:28px 28px;
+    opacity:.17;
   }
 
   .hero{
@@ -918,34 +948,6 @@ footer .thanks{
   .hero-content{
     width:100%;
     max-width:100%;
-  }
-
-  /* MOBILE WIRE­FRAME ADJUSTMENT */
-
-  .hero-content::before{
-    top:-35px;
-    left:-18px;
-    right:-18px;
-    bottom:-35px;
-
-    background-size:
-      100% 100%,
-      25px 25px,
-      25px 25px;
-
-    opacity:.48;
-  }
-
-  .hero-content::after{
-    width:230px;
-    height:270px;
-
-    left:24%;
-    top:47%;
-
-    transform:translateY(-50%);
-
-    opacity:.13;
   }
 
   .eyebrow{
@@ -1157,13 +1159,6 @@ footer .thanks{
 
   .cv-box{
     padding:20px;
-  }
-
-  .hero-content::after{
-    width:190px;
-    height:230px;
-    left:20%;
-    opacity:.11;
   }
 }
 
