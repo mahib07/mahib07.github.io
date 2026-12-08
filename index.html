@@ -19,7 +19,7 @@
   --blue:#2585df;
   --cyan:#68c7ff;
   --white:#f4f8fc;
-  --muted:#b9c9d9;
+  --muted:#a9bbce;
   --line:rgba(158,199,232,.17);
 }
 
@@ -39,7 +39,7 @@ body{
   font-family:'DM Sans',sans-serif;
   background:var(--navy);
   color:var(--white);
-  line-height:1.75;
+  line-height:1.7;
   overflow-x:hidden;
 }
 
@@ -199,27 +199,26 @@ header.scrolled{
   isolation:isolate;
   overflow:hidden;
 
-  background:
+  background-image:
     linear-gradient(90deg,
-      rgba(7,24,45,.99) 0%,
-      rgba(7,24,45,.96) 24%,
-      rgba(7,24,45,.88) 39%,
-      rgba(7,24,45,.57) 57%,
-      rgba(7,24,45,.17) 100%
+      rgba(7,24,45,.97) 0%,
+      rgba(7,24,45,.94) 23%,
+      rgba(7,24,45,.78) 39%,
+      rgba(7,24,45,.40) 58%,
+      rgba(7,24,45,.10) 100%
     ),
     linear-gradient(0deg,
-      rgba(7,24,45,.62),
-      transparent 48%
+      rgba(7,24,45,.35),
+      transparent 45%
     ),
     url("building-bg.jpg");
 
-  /* Building image: fit the full width instead of zooming into it */
-  background-size:cover,cover,100% 100%;
-  background-position:center,center,center center;
+  background-size:cover,cover,cover;
+  background-position:center,center,center;
   background-repeat:no-repeat;
 }
 
-/* LEFT SIDE ARCHITECTURAL BLUEPRINT */
+/* LEFT BLUEPRINT DECORATION */
 
 .hero-wrap::before{
   content:"";
@@ -228,35 +227,63 @@ header.scrolled{
   pointer-events:none;
 
   left:0;
-  top:0;
-  width:35%;
-  height:100%;
+  top:7%;
+  width:320px;
+  height:86%;
 
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 650' fill='none' stroke='%2368c7ff' stroke-width='1.15'%3E%3Cg opacity='.85'%3E%3Cpath d='M40 100H300V360H40Z M70 130H270V330H70Z M70 230H270 M160 130V330 M210 130V230 M70 280H160'/%3E%3Cpath d='M90 130V80H250V130 M110 80V65H230V80 M40 360H300 M50 370H290'/%3E%3Cpath d='M330 170L425 110L480 145V345H330Z M330 170H425V345 M425 110V345 M330 260H480 M365 170V345'/%3E%3Cpath d='M30 410H130V570H30Z M50 430H110V550H50Z M30 570L15 585H145L130 570 M65 410V385H95V410'/%3E%3Cpath d='M160 440H290V590H160Z M180 460H270V570H180Z M160 510H290'/%3E%3Cpath d='M15 100H40 M300 100H325 M40 360V390 M300 360V390 M330 170H305 M480 145H495' stroke-dasharray='5 6'/%3E%3Cpath d='M40 90H300 M30 80V370 M310 80V370 M20 380H320' stroke-dasharray='2 5' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+  opacity:.34;
 
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 600' fill='none' stroke='%2368c7ff' stroke-width='1'%3E%3Crect x='35' y='70' width='210' height='230'/%3E%3Crect x='48' y='85' width='184' height='200'/%3E%3Cpath d='M48 150H232 M48 220H232 M120 85V285 M180 85V285 M35 310H245 M20 55H260 M20 55V320 M260 55V320'/%3E%3Cpath d='M75 70V35H205V70 M90 35V20H190V35'/%3E%3Crect x='75' y='365' width='110' height='170'/%3E%3Crect x='90' y='380' width='80' height='140'/%3E%3Cpath d='M65 535H195L210 550H50Z M130 365V550 M75 420H185 M75 470H185'/%3E%3Cpath d='M245 100L300 55 M245 300L300 345 M20 320L0 345 M260 55L280 30' stroke-dasharray='4 5'/%3E%3Cpath d='M10 70H25 M10 150H25 M10 230H25 M245 70H270 M245 150H270 M245 230H270'/%3E%3Ccircle cx='25' cy='70' r='5'/%3E%3Ccircle cx='25' cy='150' r='5'/%3E%3Ccircle cx='25' cy='230' r='5'/%3E%3C/svg%3E");
+
+  background-repeat:no-repeat;
   background-size:contain;
   background-position:left center;
-  background-repeat:no-repeat;
 
-  opacity:.24;
-  filter:drop-shadow(0 0 8px rgba(104,199,255,.12));
+  mask-image:linear-gradient(
+    90deg,
+    black 0%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
 
-  mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%);
-  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%);
+  -webkit-mask-image:linear-gradient(
+    90deg,
+    black 0%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
 }
 
-/* HERO */
+/* CONCEPT IMAGE LABEL */
+
+.hero-wrap::after{
+  content:"Concept image";
+  position:absolute;
+  right:22px;
+  bottom:18px;
+  z-index:5;
+
+  padding:7px 12px;
+
+  background:rgba(4,16,32,.82);
+  border:1px solid rgba(158,199,232,.3);
+  border-radius:4px;
+
+  color:#dceafa;
+  font-size:11px;
+}
+
+/* HERO CONTENT */
 
 .hero{
-  position:relative;
-  z-index:1;
-
   min-height:650px;
   display:grid;
   grid-template-columns:minmax(0,1fr);
   align-items:center;
   padding:75px 0;
   min-width:0;
+  position:relative;
+  z-index:1;
 }
 
 .hero-content{
@@ -267,11 +294,11 @@ header.scrolled{
   z-index:2;
 }
 
-/* REMOVE OLD GRID AND 3D WIREFRAME */
+/* REMOVE OLD WIREFRAME */
 
 .hero-content::before,
 .hero-content::after{
-  content:none;
+  display:none;
 }
 
 .eyebrow{
@@ -282,7 +309,7 @@ header.scrolled{
   border:1px solid rgba(104,199,255,.28);
   background:rgba(37,133,223,.10);
   color:var(--cyan);
-  font-size:11px;
+  font-size:10px;
   letter-spacing:1.8px;
   text-transform:uppercase;
   margin-bottom:24px;
@@ -320,9 +347,8 @@ header.scrolled{
 .hero-description{
   width:100%;
   max-width:520px;
-  color:#c1d0df;
-  font-size:15px;
-  line-height:1.85;
+  color:var(--muted);
+  font-size:14px;
   margin:20px 0 27px;
   overflow-wrap:break-word;
 }
@@ -340,7 +366,7 @@ header.scrolled{
   gap:9px;
   padding:12px 19px;
   border-radius:4px;
-  font-size:12px;
+  font-size:11px;
   font-weight:700;
   letter-spacing:.3px;
   transition:.25s;
@@ -371,36 +397,14 @@ header.scrolled{
   color:var(--cyan);
 }
 
-/* INSTITUTE NAME */
-
 .hero-meta{
   margin-top:27px;
-  color:#d0dceb;
+  color:#d0ddec;
   font-size:16px;
   line-height:1.7;
 }
 
 .hero-meta span{color:var(--cyan)}
-
-/* CONCEPT IMAGE LABEL */
-
-.concept-label{
-  position:absolute;
-  z-index:3;
-  right:22px;
-  bottom:16px;
-
-  padding:6px 12px;
-  border:1px solid rgba(190,215,237,.25);
-  border-radius:4px;
-
-  background:rgba(4,16,32,.65);
-  backdrop-filter:blur(8px);
-
-  color:#e0eaf5;
-  font-size:11px;
-  letter-spacing:.4px;
-}
 
 /* STRIP */
 
@@ -417,8 +421,8 @@ header.scrolled{
   align-items:center;
   flex-wrap:wrap;
   gap:15px;
-  color:#c1d0df;
-  font:600 11px 'Space Grotesk';
+  color:#b5c9dc;
+  font:600 10px 'Space Grotesk';
   letter-spacing:1.5px;
 }
 
@@ -436,7 +440,7 @@ section.content-section{
 }
 
 .section-label{
-  font:600 11px 'Space Grotesk';
+  font:600 10px 'Space Grotesk';
   letter-spacing:2.8px;
   color:var(--cyan);
   margin-bottom:13px;
@@ -453,8 +457,7 @@ section.content-section{
 .section-desc{
   max-width:700px;
   color:var(--muted);
-  font-size:15px;
-  line-height:1.8;
+  font-size:13px;
 }
 
 /* ABOUT */
@@ -467,8 +470,7 @@ section.content-section{
 }
 
 .about-text{
-  font-size:15px;
-  line-height:1.85;
+  font-size:13px;
   color:var(--muted);
   max-width:680px;
 }
@@ -482,7 +484,7 @@ section.content-section{
 .info-card{padding:27px}
 
 .info-card h3{
-  font:600 14px 'Space Grotesk';
+  font:600 13px 'Space Grotesk';
   color:var(--cyan);
   letter-spacing:1.3px;
   margin-bottom:13px;
@@ -494,7 +496,7 @@ section.content-section{
   gap:15px;
   padding:11px 0;
   border-bottom:1px solid var(--line);
-  font-size:13px;
+  font-size:11px;
 }
 
 .info-row:last-child{border:0}
@@ -546,19 +548,18 @@ section.content-section{
 .card:hover:before{width:100%}
 
 .card-number{
-  font:600 11px 'Space Grotesk';
+  font:600 10px 'Space Grotesk';
   letter-spacing:1.8px;
   color:var(--cyan);
 }
 
 .card h3{
-  font:600 17px 'Space Grotesk';
+  font:600 16px 'Space Grotesk';
   margin:13px 0 8px;
 }
 
 .card p{
-  font-size:14px;
-  line-height:1.8;
+  font-size:12px;
   color:var(--muted);
 }
 
@@ -569,7 +570,7 @@ section.content-section{
   border:1px solid rgba(104,199,255,.25);
   color:#9edcff;
   background:rgba(37,133,223,.08);
-  font-size:10px;
+  font-size:9px;
   letter-spacing:.7px;
   border-radius:3px;
 }
@@ -601,14 +602,14 @@ section.content-section{
   background-size:18px 18px;
   border:1px dashed rgba(104,199,255,.35);
   border-radius:4px;
-  color:#b9cddd;
-  font-size:13px;
+  color:#a9c5dc;
+  font-size:11px;
 }
 
 .project-placeholder span{
   display:block;
   color:var(--cyan);
-  font:11px 'Space Grotesk';
+  font:10px 'Space Grotesk';
   letter-spacing:1px;
   margin-top:5px;
 }
@@ -631,8 +632,7 @@ section.content-section{
 }
 
 .education-box p{
-  font-size:14px;
-  line-height:1.8;
+  font-size:12px;
   color:var(--muted);
 }
 
@@ -640,8 +640,7 @@ section.content-section{
   padding:26px;
   margin-top:25px;
   color:var(--muted);
-  font-size:15px;
-  line-height:1.8;
+  font-size:13px;
 }
 
 /* CV */
@@ -675,7 +674,7 @@ section.content-section{
 }
 
 .cv-box p{
-  font-size:14px;
+  font-size:12px;
   color:var(--muted);
   margin-top:6px;
 }
@@ -696,8 +695,7 @@ section.content-section{
 }
 
 .contact-box p{
-  font-size:15px;
-  line-height:1.9;
+  font-size:13px;
   color:var(--muted);
   margin:9px 0;
   overflow-wrap:anywhere;
@@ -712,14 +710,13 @@ footer{
   padding:35px 20px;
   text-align:center;
   color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
+  font-size:11px;
 }
 
 footer strong{color:var(--cyan)}
 
 footer .thanks{
-  font:600 17px 'Space Grotesk';
+  font:600 16px 'Space Grotesk';
   color:#eaf5ff;
   margin-bottom:7px;
 }
@@ -794,14 +791,13 @@ footer .thanks{
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
-  .hero-wrap{
-    background-size:cover,cover,100% 100%;
-    background-position:center,center,center center;
+  .hero-wrap::before{
+    width:260px;
+    opacity:.24;
   }
 
-  .hero-wrap::before{
-    width:32%;
-    opacity:.19;
+  .hero-wrap{
+    background-position:center,center,center;
   }
 }
 
@@ -876,30 +872,38 @@ footer .thanks{
     bottom:0;
   }
 
-  /* MOBILE HERO BACKGROUND */
+  /* MOBILE HERO */
 
   .hero-wrap{
-    background:
+    background-image:
       linear-gradient(90deg,
-        rgba(7,24,45,.97) 0%,
-        rgba(7,24,45,.91) 48%,
-        rgba(7,24,45,.76) 100%
+        rgba(7,24,45,.96) 0%,
+        rgba(7,24,45,.88) 45%,
+        rgba(7,24,45,.65) 100%
       ),
       linear-gradient(0deg,
-        rgba(7,24,45,.88),
+        rgba(7,24,45,.85),
         transparent
       ),
       url("building-bg.jpg");
 
-    background-size:cover,cover,auto 100%;
-    background-position:center,center,70% center;
+    background-size:cover,cover,cover;
+    background-position:center,center,center;
     background-repeat:no-repeat;
   }
 
   .hero-wrap::before{
-    width:35%;
-    opacity:.12;
-    background-position:left center;
+    width:180px;
+    height:75%;
+    top:10%;
+    opacity:.19;
+  }
+
+  .hero-wrap::after{
+    right:12px;
+    bottom:12px;
+    font-size:9px;
+    padding:6px 9px;
   }
 
   .hero{
@@ -930,20 +934,13 @@ footer .thanks{
   }
 
   .hero-description{
-    font-size:14px;
-    line-height:1.85;
-  }
-
-  .hero-meta{
-    font-size:15px;
+    font-size:13px;
     line-height:1.8;
   }
 
-  .concept-label{
-    right:10px;
-    bottom:10px;
-    font-size:10px;
-    padding:5px 9px;
+  .hero-meta{
+    font-size:14px;
+    line-height:1.8;
   }
 
   .buttons{
@@ -952,7 +949,7 @@ footer .thanks{
 
   .btn{
     padding:12px 15px;
-    font-size:11px;
+    font-size:10px;
   }
 
   /* STRIP */
@@ -981,12 +978,7 @@ footer .thanks{
   }
 
   .section-desc{
-    font-size:14px;
-    line-height:1.8;
-  }
-
-  .section-label{
-    font-size:10px;
+    font-size:12px;
   }
 
   /* ABOUT */
@@ -997,8 +989,8 @@ footer .thanks{
   }
 
   .about-text{
-    font-size:14px;
-    line-height:1.85;
+    font-size:12px;
+    line-height:1.8;
   }
 
   .info-card{
@@ -1006,7 +998,7 @@ footer .thanks{
   }
 
   .info-row{
-    font-size:12px;
+    font-size:10px;
     gap:10px;
   }
 
@@ -1034,14 +1026,6 @@ footer .thanks{
     padding:23px;
   }
 
-  .card p{
-    font-size:14px;
-  }
-
-  .card h3{
-    font-size:17px;
-  }
-
   /* EDUCATION */
 
   .education-box{
@@ -1050,10 +1034,6 @@ footer .thanks{
 
   .education-box h3{
     font-size:18px;
-  }
-
-  .education-box p{
-    font-size:14px;
   }
 
   /* CV */
@@ -1086,18 +1066,18 @@ footer .thanks{
   }
 
   .contact-box p{
-    font-size:14px;
+    font-size:12px;
   }
 
   /* FOOTER */
 
   footer{
     padding:30px 18px;
-    font-size:12px;
+    font-size:10px;
   }
 
   footer .thanks{
-    font-size:16px;
+    font-size:15px;
   }
 }
 
@@ -1127,12 +1107,16 @@ footer .thanks{
   }
 
   .hero-description{
+    font-size:12px;
+  }
+
+  .hero-meta{
     font-size:13px;
   }
 
   .btn{
     padding:11px 12px;
-    font-size:10px;
+    font-size:9px;
   }
 
   .info-card{
@@ -1140,15 +1124,16 @@ footer .thanks{
   }
 
   .info-row{
-    font-size:11px;
+    font-size:9px;
   }
 
   .cv-box{
     padding:20px;
   }
 
-  .hero-meta{
-    font-size:14px;
+  .hero-wrap::before{
+    width:130px;
+    opacity:.13;
   }
 }
 
@@ -1247,9 +1232,6 @@ footer .thanks{
     </div>
 
   </div>
-
-  <span class="concept-label">Concept image</span>
-
 </div>
 
 <!-- SKILL STRIP -->
