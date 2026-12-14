@@ -980,14 +980,12 @@ footer .thanks{
 
   .nav-links{
     width:100%;
-    display:flex;
-    flex-wrap:wrap;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
     justify-content:center;
     align-items:center;
-    gap:5px;
-    padding:6px;
-  }
-
+    gap:9px 5px;
+}
   .nav-links a{
     display:flex;
     justify-content:center;
