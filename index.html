@@ -554,6 +554,11 @@ section.content-section{
 }
 
 .info-card{padding:27px}
+  .profile-photo{position:relative;width:min(220px,75%);margin:6px auto 30px;}
+.profile-photo:before,.profile-photo:after{content:"";position:absolute;width:46px;height:46px;border:2px solid var(--cyan);pointer-events:none;}
+.profile-photo:before{top:-10px;left:-10px;border-right:0;border-bottom:0;}
+.profile-photo:after{right:-10px;bottom:-10px;border-left:0;border-top:0;}
+.profile-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(104,199,255,.35);border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.35);}
 
 .info-card h3{
   font:600 14px 'Space Grotesk';
@@ -1503,6 +1508,9 @@ section.content-section{
     </div>
 
     <div class="info-card reveal delay-2">
+      <div class="profile-photo">
+  <img src="profile.png" alt="Mehrab Hossain Mahib" width="440" height="550">
+</div>
 
       <h3>PROFILE INFORMATION</h3>
 
